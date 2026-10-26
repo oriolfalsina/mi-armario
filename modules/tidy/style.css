@@ -1,0 +1,55 @@
+/* Orden: revisión y guías de doblado. */
+.review-progress { height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; margin: 8px 0; }
+.review-progress span { display: block; height: 100%; background: var(--success); border-radius: inherit; transition: width .3s; }
+#tidy-summary p b { font-weight: 600; }
+
+.review-steps { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; }
+.review-steps li { padding: 4px 10px; border-radius: 99px; background: var(--fill); color: var(--ink-2); font-size: var(--fs-small); }
+.review-steps li.done { color: var(--success); }
+.review-steps li.now { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.review-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin-top: 16px; }
+@media (max-width: 640px) { .review-card { grid-template-columns: 1fr; } }
+.review-photo { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 8%; border-radius: var(--radius); background: #F4F2EF; }
+.review-photo img { width: 100%; height: 100%; object-fit: contain; }
+.review-info { display: flex; flex-direction: column; gap: 12px; }
+.review-question { font-size: var(--fs-h2); font-weight: 600; margin-top: 8px; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-dest { padding: 12px; border-radius: var(--radius-sm); background: var(--fill); }
+.review-dest p { margin-bottom: 8px; font-weight: 500; }
+.review-done { padding: 32px 0; }
+
+#tidy-letgo h3 { margin: 16px 0 8px; }
+#tidy-letgo h3:first-child { margin-top: 0; }
+.tidy-row { display: flex; align-items: center; gap: 12px; }
+.tidy-thumb { display: grid; place-items: center; width: 48px; height: 56px; flex: none; padding: 4px; border-radius: 8px; background: var(--fill); }
+.tidy-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.tidy-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.fold-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.fold-card {
+  display: flex; align-items: center; gap: 10px; padding: 14px; border: 0; border-radius: var(--radius-sm);
+  background: var(--fill); color: var(--ink); text-align: left; font-weight: 500; cursor: pointer;
+}
+.fold-card:hover { background: var(--fill-strong); }
+.fold-card .icon { color: var(--accent); }
+
+.fold-steps { list-style: none; counter-reset: paso; margin: 0; padding: 0; display: grid; gap: 14px; }
+.fold-steps li { counter-increment: paso; display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; }
+.fold-steps li p::before { content: counter(paso) ". "; font-weight: 600; }
+.fold-pic { width: 64px; height: 64px; border-radius: 10px; background: var(--fill); color: var(--ink-2); }
+.fold-pic-empty { display: block; }
+.fold-cloth { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.fold-line line { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.fold-floor { stroke: var(--ink-2); stroke-width: 1.5; }
+.fold-tip { margin-top: 16px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+
+.review-usage { color: var(--ink-2); }
+.review-usage.is-idle { color: var(--danger); font-weight: 500; }
+#tidy-arrange h3 { margin: 18px 0 8px; }
+#tidy-arrange h3:first-child { margin-top: 0; }
+.arrange-label { margin: 10px 0 6px; color: var(--ink-2); }
+.arrange-strip { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 4px; counter-reset: pos; }
+.arrange-strip li { position: relative; counter-increment: pos; }
+.arrange-strip li::after { content: counter(pos); position: absolute; top: -4px; left: -4px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-size: var(--fs-micro); font-weight: 600; }
+.arrange-strip .tidy-thumb { width: 64px; height: 76px; }
+.tidy-row { cursor: pointer; }

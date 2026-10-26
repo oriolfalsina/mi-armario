@@ -1,0 +1,11 @@
+{
+  "name": "Ajustes",
+  "description": "Preferencias, módulos activos, copia de seguridad y tus datos.",
+  "version": "1.0.0",
+  "order": 90,
+  "core": true,
+  "tab": true,
+  "icon": "gear",
+  "requires": [],
+  "server": "server.js"
+}

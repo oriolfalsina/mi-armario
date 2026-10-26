@@ -1,0 +1,10 @@
+{
+  "name": "Looks",
+  "description": "Genera combinaciones con tu ropa y guarda tus looks favoritos.",
+  "version": "1.0.0",
+  "order": 20,
+  "tab": true,
+  "icon": "layers",
+  "server": "server.js",
+  "requires": ["wardrobe"]
+}

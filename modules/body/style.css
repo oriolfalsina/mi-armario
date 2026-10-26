@@ -1,0 +1,18 @@
+/* Mi cuerpo: esquema de medidas y consejos. */
+.measure-guide { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; margin-bottom: 20px; }
+@media (max-width: 600px) { .measure-guide { grid-template-columns: 1fr; } .measure-guide svg { max-width: 220px; } }
+.measure-guide svg { width: 100%; border-radius: var(--radius); background: #F4F1EE; }
+.measure-guide image { filter: drop-shadow(0 0 1px rgba(120, 90, 70, .5)); }
+.tape ellipse { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.tape circle { fill: var(--accent); }
+.tape text { fill: #fff; font: 600 13px var(--font); text-anchor: middle; dominant-baseline: central; }
+.tape { transition: opacity .2s; }
+#measure-svg.focus .tape:not(.on) { opacity: .3; }
+.tape.on ellipse { stroke-width: 4; }
+.measure-steps { margin: 0 0 12px; padding-left: 20px; }
+.measure-steps li + li { margin-top: 8px; }
+.measure-steps li.on { color: var(--accent); }
+.advice { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 16px; }
+.advice ul { margin: 6px 0 0; padding-left: 20px; }
+.advice li + li { margin-top: 4px; }
+#body-result:not(:empty) { margin-top: 16px; }

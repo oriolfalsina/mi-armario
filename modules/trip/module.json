@@ -1,0 +1,10 @@
+{
+  "name": "Maleta",
+  "description": "Prepara la maleta de un viaje con tu ropa y la ropa interior, y ve marcando lo que metes.",
+  "version": "1.0.0",
+  "order": 25,
+  "tab": true,
+  "icon": "suitcase",
+  "server": "server.js",
+  "requires": ["wardrobe"]
+}

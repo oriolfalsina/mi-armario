@@ -1,0 +1,9 @@
+{
+  "name": "Mi módulo",
+  "description": "Qué hace este módulo, en una frase.",
+  "version": "0.1.0",
+  "order": 60,
+  "tab": true,
+  "icon": "plus",
+  "requires": ["wardrobe"]
+}

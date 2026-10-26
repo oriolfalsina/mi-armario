@@ -1,0 +1,53 @@
+/* Tokens de diseño: colores, tipografía, espacios. Estilo «estándar bien hecho», cercano a iOS/macOS. */
+:root {
+  /* Superficies */
+  --bg: #F2F2F7;            /* fondo agrupado */
+  --surface: #FFFFFF;       /* tarjetas, hojas */
+  --fill: rgba(120, 120, 128, 0.12);    /* campos, botones secundarios */
+  --fill-strong: rgba(120, 120, 128, 0.2);
+  --line: rgba(60, 60, 67, 0.18);       /* separadores finos */
+
+  /* Texto */
+  --ink: #1C1C1E;
+  --ink-2: #636366;         /* texto secundario: 5:1 sobre blanco */
+
+  /* Acción y señales */
+  --accent: #0066D6;        /* azul de acción: 5,3:1 sobre blanco */
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(0, 102, 214, 0.12);
+  --danger: #D70015;
+  --success: #248A3D;
+
+  /* Tipografía: la del sistema (SF Pro en Mac/iPhone). Cinco tamaños. */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-title: clamp(28px, 1.6vw + 20px, 34px);
+  --fs-h2: 20px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --fs-micro: 11px;
+
+  /* Forma y espacio */
+  --radius: 12px;
+  --radius-sm: 10px;
+  --gap: 16px;
+  --pad: clamp(16px, 2.5vw, 32px);
+  --nav-w: 232px;
+  --control-h: 40px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1C1C1E;
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill-strong: rgba(120, 120, 128, 0.36);
+    --line: rgba(84, 84, 88, 0.6);
+    --ink: #FFFFFF;
+    --ink-2: #AEAEB2;
+    --accent: #3D9BFF;
+    --accent-ink: #000000;
+    --accent-soft: rgba(61, 155, 255, 0.18);
+    --danger: #FF6961;
+    --success: #30D158;
+  }
+}

@@ -1,0 +1,11 @@
+/* Looks: tarjetas de combinación. */
+.looks-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--gap); margin-top: var(--gap); }
+.looks-list:empty { display: none; }
+.looks-list > .empty, .looks-list > p { grid-column: 1 / -1; }
+.look { margin: 0 !important; }
+.look-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.look-actions { display: flex; gap: 6px; }
+.look-preview { height: 380px; margin: 14px 0 10px; padding: 16px; border-radius: var(--radius-sm); background: #F4F2EF; }
+.look-detail:not(:empty) { margin-bottom: 10px; }
+.look-detail .item-detail { padding: 0; background: none; }
+.look-names { margin-bottom: 4px; }

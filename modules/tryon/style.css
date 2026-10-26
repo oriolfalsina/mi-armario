@@ -1,0 +1,72 @@
+/* Probador. El escenario es siempre claro: las fotos JPG con fondo blanco se funden con él (multiply). */
+.tryon { display: grid; grid-template-columns: minmax(0, 420px) minmax(260px, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .tryon { grid-template-columns: 1fr; } }
+
+.layer-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; margin-bottom: 12px; }
+.layer-hint { display: none; }
+.layer-controls.off > * { display: none; }
+.layer-controls.off > .layer-hint { display: block; }
+.layer-controls:not(.off) > .layer-hint { display: none; }
+.layer-controls .field { min-width: 120px; flex: 1; }
+.layer-buttons { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+
+.stage {
+  position: relative; width: 100%; aspect-ratio: 1 / 2; overflow: hidden; touch-action: none; user-select: none;
+  border-radius: var(--radius); background: radial-gradient(ellipse at 50% 35%, #FBFAF8, #ECE8E3);
+}
+#mannequin { position: absolute; inset: 0; width: 100%; height: 100%; }
+#mannequin image { filter: drop-shadow(0 0 1px rgba(120, 90, 70, .55)); }
+#layers { position: absolute; inset: 0; }
+.layer { position: absolute; cursor: grab; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .18)); }
+.layer.blend { mix-blend-mode: multiply; filter: none; }
+.layer.selected { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.layer:active { cursor: grabbing; }
+.handle {
+  position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; z-index: 1000;
+  background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); cursor: move; touch-action: none;
+}
+
+.stage.flat #mannequin, .stage.flat #layers { display: none; }
+.flatlay { display: none; position: absolute; inset: 0; padding: 6%; }
+.stage.flat .flatlay { display: block; }
+.stage.flat { aspect-ratio: 4 / 5; }
+
+.save-row { display: flex; gap: 8px; margin-top: 12px; }
+
+.tryon-side { display: flex; flex-direction: column; gap: 10px; }
+.tryon-side .select { width: 100%; }
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.mini-grid button {
+  display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 8%; border: 0; border-radius: var(--radius-sm);
+  background: var(--fill); cursor: pointer;
+}
+.mini-grid button.on { box-shadow: 0 0 0 3px var(--accent); background: var(--accent-soft); }
+.mini-grid img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Editor de puntos de ajuste (dentro de la ficha de prenda) */
+.anchor-tool { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.anchor-body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 20px; align-items: start; margin-top: 12px; }
+@media (max-width: 640px) { .anchor-body { grid-template-columns: 1fr; } }
+.anchor-stage {
+  position: relative; justify-self: center; width: min(100%, calc(62vh * var(--ar, .75)));
+  border-radius: var(--radius-sm); touch-action: none; user-select: none;
+  background: repeating-conic-gradient(#E9E6E2 0% 25%, #F7F6F4 0% 50%) 50% / 20px 20px;
+}
+.anchor-stage img { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
+#anchor-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#anchor-lines line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.anchor-pt {
+  position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border-radius: 50%; background: var(--accent); color: #fff; border: 2px solid #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, .4);
+  font: 600 12px/1 var(--font); cursor: move; touch-action: none;
+}
+.anchor-pt.on { scale: 1.25; background: var(--success); }
+.anchor-legend { margin: 0; padding-left: 22px; font-size: var(--fs-small); }
+.anchor-legend li { margin-bottom: 6px; }
+.anchor-legend li.on { color: var(--accent); font-weight: 600; }
+
+/* Vista inventario y descripciones */
+.stage.inventory .flatlay { padding: 5%; }
+.item-details:not(:empty) { margin-top: 20px; }
+.item-details h2 { margin-bottom: 4px; }
+.slot-filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent); font-size: var(--fs-small); font-weight: 500; }

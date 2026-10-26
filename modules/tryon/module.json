@@ -1,0 +1,9 @@
+{
+  "name": "Probador",
+  "description": "Prueba la ropa sobre un maniquí con tus medidas y ajústala con puntos.",
+  "version": "1.0.0",
+  "order": 30,
+  "tab": true,
+  "icon": "mannequin",
+  "requires": ["wardrobe", "body"]
+}

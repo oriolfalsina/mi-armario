@@ -1,0 +1,25 @@
+/* Armario: ficha de prenda. */
+.photo-block { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 520px) { .photo-block { grid-template-columns: 1fr; } }
+.photo-box {
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 8%;
+  border-radius: var(--radius); background: var(--fill);
+}
+.photo-box img { width: 100%; height: 100%; object-fit: contain; }
+.photo-box:not(.has-photo) img { display: none; }
+.photo-box.has-photo .photo-box-empty { display: none; }
+.photo-box-empty { color: var(--ink-2); font-size: var(--fs-small); }
+.photo-tools { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.photo-tools .btn { min-width: 220px; justify-content: flex-start; }
+.form-tools { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+.photo-guide { border-radius: var(--radius-sm); background: var(--fill); padding: 12px 14px; font-size: var(--fs-small); }
+.photo-guide summary { cursor: pointer; font-weight: 600; font-size: var(--fs-body); }
+.photo-guide ol { margin: 10px 0 0; padding-left: 20px; }
+.photo-guide li + li { margin-top: 6px; }
+
+.seasons { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; border: 0; }
+.seasons legend { padding: 0; margin-bottom: 6px; }
+.wear-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.wear-row p { flex: 1; min-width: 180px; }
+.tag-editor { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }

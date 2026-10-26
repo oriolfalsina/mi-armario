@@ -1,0 +1,15 @@
+/* Qué me falta. */
+.group-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.group-title + .muted { margin-bottom: 16px; }
+.basics { list-style: none; margin: 0; padding: 0; columns: 2 260px; column-gap: 32px; }
+.basics li { display: flex; align-items: center; gap: 10px; padding: 7px 0; break-inside: avoid; color: var(--ink-2); }
+.basics li.is-ok { color: var(--ink); }
+.basics .mark {
+  display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--fill-strong); font-size: 13px; font-weight: 700;
+}
+.basics li.is-ok .mark { background: var(--success); border-color: var(--success); color: #fff; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.counts div { display: flex; gap: 8px; align-items: baseline; padding: 6px 12px; border-radius: 999px; background: var(--fill); }
+.counts dt { font-size: var(--fs-small); color: var(--ink-2); }
+.counts dd { margin: 0; font-weight: 600; }

@@ -1,0 +1,17 @@
+/* Maleta. */
+.trips:not(:empty) { margin-top: 16px; }
+.trip-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.trip-group { margin: 18px 0 6px; color: var(--ink-2); font-size: var(--fs-small); font-weight: 600; }
+.trip-list { list-style: none; margin: 0; padding: 0; }
+.trip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
+.trip-row:first-child { border-top: 0; }
+.trip-row .check { flex: 1; min-width: 0; gap: 10px; }
+.trip-row .check > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trip-row.is-done .check > span:last-child { color: var(--ink-2); text-decoration: line-through; }
+.trip-thumb { display: grid; place-items: center; width: 36px; height: 42px; flex: none; padding: 3px; border-radius: 6px; background: var(--fill); }
+.trip-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.trip-row .btn-plain { color: var(--ink-2); }
+.trip-add { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+@media (max-width: 600px) { .trip-add { grid-template-columns: 1fr; } }
+.trip-progress { height: 6px; border-radius: 99px; background: var(--fill); overflow: hidden; margin: 12px 0 6px; }
+.trip-progress span { display: block; height: 100%; background: var(--success); border-radius: inherit; transition: width .3s; }

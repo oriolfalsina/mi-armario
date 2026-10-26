@@ -1,0 +1,13 @@
+# Tus datos: fichas, fotos y medidas. Nunca se suben.
+data/
+
+# Configuración local de herramientas y del sistema
+.claude/
+.DS_Store
+node_modules/
+*.tmp
+
+# Paquetes de prueba y binarios compilados
+dist/
+tools/bin/
+Mi Armario.app/

@@ -1,0 +1,9 @@
+{
+  "name": "Mi cuerpo",
+  "description": "Tus medidas, tu tipo de cuerpo y la silueta del maniquí.",
+  "version": "1.0.0",
+  "order": 50,
+  "tab": true,
+  "icon": "tape",
+  "requires": []
+}

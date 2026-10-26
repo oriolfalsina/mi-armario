@@ -1,0 +1,11 @@
+{
+  "name": "Armario",
+  "description": "Tus prendas con foto: alta, edición, recorte de fondo y fichas.",
+  "version": "1.0.0",
+  "order": 10,
+  "core": true,
+  "tab": true,
+  "icon": "hanger",
+  "server": "server.js",
+  "requires": []
+}

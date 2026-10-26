@@ -1,0 +1,38 @@
+# Mi Armario
+
+**Gestor de armario 100 % local.** Fotografía tu ropa, monta looks, descubre qué te falta y ordena el armario. Tus fotos y medidas nunca salen de tu ordenador: sin cuenta, sin nube y sin IA de pago.
+
+*[Read in English](README.md)*
+
+## Qué hace
+
+- **Armario:** tus prendas con foto. Recorte automático con Vision de Apple en macOS (como «Copiar sujeto»), quitar el fondo liso, limpiar restos del recorte, fotos HEIC del iPhone (en macOS) y una ficha completa de cada prenda. Hasta dos colores y etiquetas (deporte, casa, trabajo…) por prenda; filtra por color o etiqueta y ordena por color, tipo o lo que más te pones.
+- **«Me lo he puesto hoy»:** marca una prenda o un look entero para saber qué usas de verdad.
+- **Looks:** combinaciones generadas con reglas sencillas (base neutra y una prenda protagonista) para el día a día o para cualquiera de tus etiquetas (por ejemplo, deporte), sin mezclar la ropa de deporte con la de diario, y looks guardados.
+- **Probador:** vista *inventario*, donde cada tipo de pieza tiene su hueco (cabeza, torso, manos, anillos, pies…), vista flat lay y un maniquí experimental con tus medidas.
+- **Maleta:** prepara un viaje por días, temporada y etiquetas: qué llevar de tu armario más la ropa interior y lo básico, como una lista que vas marcando.
+- **Qué me falta:** los básicos que suele tener un armario y el equilibrio del tuyo.
+- **Orden:** revisa tu armario por categorías y decide qué conservar, inspirado en el método de Marie Kondo; ve qué no te pones desde hace 6 meses, cómo colocar el armario de oscuro a claro y guías para doblar cada tipo de prenda.
+- **Mi cuerpo:** tus medidas, tu tipo de cuerpo y consejos de cortes.
+- **Copia de seguridad:** todo tu armario en un archivo, para recuperarlo en este u otro ordenador.
+- **Desde el móvil:** activa el acceso en la red local en Ajustes y ábrela en el móvil con tu propia wifi; añádela a la pantalla de inicio como una app.
+
+## Cómo arrancarla
+
+Solo necesitas [Node.js](https://nodejs.org) 20 o posterior. No hay dependencias que instalar.
+
+```bash
+npm start
+```
+
+Abre http://localhost:4321. En Mac también puedes hacer doble clic en `Abrir Armario.command`.
+
+Tus datos están en `data/` (fichas en `db.json`, fotos en `images/`) y git los ignora.
+
+## Cómo está hecha
+
+Sin frameworks ni compilación: Node en el servidor y módulos nativos del navegador. La estructura, los módulos y cómo crear uno nuevo están explicados en el [README en inglés](README.md#how-its-built) y en [CONTRIBUTING.md](CONTRIBUTING.md). Para empezar un módulo, copia [`docs/module-template`](docs/module-template) dentro de `modules/`.
+
+## Licencia
+
+[AGPL-3.0 o posterior](LICENSE). Puedes usarla, estudiarla, cambiarla y compartirla. Si distribuyes una versión modificada, o la ofreces como servicio web, tienes que publicar su código con la misma licencia.

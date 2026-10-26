@@ -1,0 +1,9 @@
+{
+  "name": "Orden",
+  "description": "Revisa tu armario por categorías, decide qué conservar y aprende a doblar cada prenda. Inspirado en el método de Marie Kondo.",
+  "version": "1.0.0",
+  "order": 45,
+  "tab": true,
+  "icon": "fold",
+  "requires": ["wardrobe"]
+}

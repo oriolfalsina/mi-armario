@@ -1,0 +1,43 @@
+MI ARMARIO · VERSIÓN DE PRUEBA (solo Mac)
+==========================================
+
+Gracias por probarla. Es una versión de prueba: no la compartas.
+
+Todo funciona en tu Mac. No hay cuenta ni nube: tus fotos y datos se
+guardan en la carpeta «data» que se crea aquí dentro.
+
+
+1. INSTALA NODE.JS (solo la primera vez)
+   Entra en https://nodejs.org/es/download, descarga la versión LTS
+   para macOS e instálala como cualquier programa.
+
+2. COLOCA LA CARPETA
+   Descomprime el zip y mueve la carpeta «Mi Armario» a Documentos
+   (o donde quieras, pero que no sea Descargas, que a veces se borra).
+
+3. ÁBRELA
+   Haz doble clic en «Abrir Mi Armario.command».
+   La primera vez macOS dirá que no puede comprobar el desarrollador:
+   haz clic derecho sobre el archivo → Abrir → Abrir.
+   (En macOS 15 o posterior: Ajustes del Sistema → Privacidad y
+   seguridad → baja hasta el aviso y pulsa «Abrir igualmente».)
+
+   Se abre una ventana de Terminal y el navegador con la app.
+   Deja la Terminal abierta mientras la usas; ciérrala para apagarla.
+
+4. DESDE EL MÓVIL (opcional)
+   Ajustes → «Usar desde el móvil»: activa el interruptor y escanea
+   el QR con el móvil, conectado a la misma wifi.
+
+
+NOTAS
+- El recorte automático de fondo necesita macOS 14 (Sonoma) o posterior.
+- Para conservar tus datos al recibir una versión nueva, copia la
+  carpeta «data» a la carpeta nueva (o usa Ajustes → Copia de seguridad).
+
+
+QUÉ ME AYUDA SABER
+- Qué te ha costado entender o encontrar.
+- Qué falla (si puedes, una captura).
+- Qué echas de menos.
+Cuéntamelo por WhatsApp o como prefieras.

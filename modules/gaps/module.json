@@ -1,0 +1,9 @@
+{
+  "name": "Qué me falta",
+  "description": "Básicos que te faltan y equilibrio de tu armario.",
+  "version": "1.0.0",
+  "order": 40,
+  "tab": true,
+  "icon": "checklist",
+  "requires": ["wardrobe"]
+}
