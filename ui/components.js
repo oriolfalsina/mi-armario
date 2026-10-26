@@ -32,6 +32,7 @@ export const ICONS = {
   sweater: 'M8 3 3 6v13h3.5V10H8v11h8V10h1.5v9H21V6l-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z',
   fold: 'M3 7h18v4H3z M5 11v9h14v-9 M10 15h4',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v6 M12 7.6v.1',
+  lock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   // Etiquetas
   dumbbell: 'M6 7v10 M18 7v10 M3 10v4 M21 10v4 M6 12h12',
   calendar: 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4',

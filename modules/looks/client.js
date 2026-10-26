@@ -1,14 +1,33 @@
 // Looks: combinaciones generadas con reglas locales y looks guardados.
 // Ofrece el servicio «looks» (guardar/actualizar) y usa el probador solo si está activo.
-import { $, esc, toast } from '/core/client/dom.js';
+import { $, el, esc, toast } from '/core/client/dom.js';
 import { api } from '/core/client/api.js';
 import { GROUP, isNeutral, isPatterned, tagsOf, tagLabel, isSportOnly } from '/core/client/catalog.js';
-import { flatLay, inventory, attachInventory, itemDetails, emptyState } from '/ui/components.js';
+import { flatLay, inventory, attachInventory, itemDetails, itemTile, thumb, icon, emptyState } from '/ui/components.js';
 
 let app;
 let suggested = [];
 let view = 'inventory'; // cómo se ven las tarjetas: «inventory» o «flat»
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+// Prendas fijas (candado): el generador las pone siempre y combina el resto a su alrededor. Una por capa.
+const locked = new Map(); // capa → id de prenda
+// Un vestido o mono ocupa el sitio de la parte de arriba y la de abajo.
+const CLASHES = { onepiece: ['top', 'bottom'], top: ['onepiece'], bottom: ['onepiece'] };
+const lockedItems = () => [...locked.values()].map(id => app.item(id)).filter(Boolean);
+const isLocked = id => [...locked.values()].includes(id);
+
+function lock(item) {
+  const g = GROUP[item.category];
+  (CLASHES[g] || []).forEach(x => locked.delete(x));
+  locked.set(g, item.id);
+  renderLocks();
+}
+
+function unlock(id) {
+  for (const [g, x] of locked) if (x === id) locked.delete(g);
+  renderLocks();
+}
 
 // occasion: «diario» deja fuera la ropa solo de deporte; una etiqueta (deporte, casa, trabajo…) usa solo prendas con ella.
 function candidates(season, level, occasion = 'diario') {
@@ -36,23 +55,28 @@ function candidates(season, level, occasion = 'diario') {
   return { season, occasion, top: by('top'), underLayer, mid: layers('mid'), bottom: by('bottom'), onepiece: by('onepiece'), outer: layers('outer'), shoes: by('shoes'), accessory: by('accessory') };
 }
 
+// c.locked: prendas fijas por capa; entran siempre, aunque no encajen con los filtros.
 function buildLook(c) {
+  const L = c.locked;
+  const has = g => L[g] || c[g].length;
   const items = [];
-  const useOnepiece = c.onepiece.length && (!c.top.length || !c.bottom.length || Math.random() < 0.3);
+  const useOnepiece = L.onepiece || (!L.top && !L.bottom && c.onepiece.length && (!c.top.length || !c.bottom.length || Math.random() < 0.3));
   const cold = c.season === 'otoño' || c.season === 'invierno';
-  if (useOnepiece) items.push(pick(c.onepiece));
-  else if ((c.top.length || c.mid.length) && c.bottom.length) {
+  if (useOnepiece) items.push(L.onepiece || pick(c.onepiece));
+  else if ((has('top') || has('mid')) && has('bottom')) {
     // Capa base (camiseta o camisa) y, encima, a veces un jersey: siempre si hace frío o si no hay base.
-    const withMid = c.mid.length && (cold || !c.top.length || Math.random() < 0.35);
+    const withMid = L.mid || (c.mid.length && (cold || !has('top') || Math.random() < 0.35));
     const bases = withMid ? c.underLayer : c.top;
-    const base = bases.length ? pick(bases) : null;
+    const base = L.top || (bases.length ? pick(bases) : null);
     if (base) items.push(base);
-    items.push(pick(c.bottom));
-    if (withMid) items.push(pick(c.mid));
+    items.push(L.bottom || pick(c.bottom));
+    if (withMid) items.push(L.mid || pick(c.mid));
   } else return null;
-  if (c.outer.length && (cold || (c.occasion !== 'deporte' && Math.random() < 0.4))) items.push(pick(c.outer));
-  if (c.shoes.length) items.push(pick(c.shoes));
-  if (c.accessory.length && Math.random() < 0.5) items.push(pick(c.accessory));
+  if (L.outer) items.push(L.outer);
+  else if (c.outer.length && (cold || (c.occasion !== 'deporte' && Math.random() < 0.4))) items.push(pick(c.outer));
+  if (has('shoes')) items.push(L.shoes || pick(c.shoes));
+  if (L.accessory) items.push(L.accessory);
+  else if (c.accessory.length && Math.random() < 0.5) items.push(pick(c.accessory));
   return items;
 }
 
@@ -80,6 +104,7 @@ const explainGym = items => {
 function generate() {
   const occasion = $('#look-occasion').value;
   const c = candidates($('#look-season').value, occasion === 'deporte' ? '' : $('#look-formality').value, occasion);
+  c.locked = Object.fromEntries([...locked].map(([g, id]) => [g, app.item(id)]));
   const seen = new Set();
   const options = [];
   for (let n = 0; n < 60; n++) {
@@ -91,7 +116,7 @@ function generate() {
     options.push({ items, score: scoreLook(items) });
   }
   suggested = options.sort((a, b) => b.score - a.score).slice(0, 3).map((o, idx) => ({
-    name: `${occasion === 'diario' ? 'Combinación' : tagLabel(occasion)} ${idx + 1}`, itemIds: o.items.map(i => i.id),
+    name: `${lockedItems().length ? `Con ${lockedItems()[0].name}` : occasion === 'diario' ? 'Combinación' : tagLabel(occasion)} ${idx + 1}`, itemIds: o.items.map(i => i.id),
     why: occasion === 'deporte' ? explainGym(o.items) : explainLook(o.items),
   }));
   renderSuggested(options.length === 0, occasion);
@@ -105,7 +130,7 @@ function lookCard(look, actions) {
       ? inventory(items, { silhouette: app.use('body')?.current()?.url })
       : flatLay(items, 'Las prendas de este look no tienen foto.')}</div>
     <div class="look-detail"></div>
-    <p class="look-names small">${items.map(i => esc(i.name)).join(' · ')}</p>
+    <p class="look-names small">${items.map(i => (isLocked(i.id) ? `<b>${esc(i.name)}</b>` : esc(i.name))).join(' · ')}</p>
     ${look.why ? `<p class="muted small">${esc(look.why)}</p>` : ''}
   </article>`;
 }
@@ -121,11 +146,61 @@ function renderOccasions() {
   $('#look-formality-field').hidden = sel.value === 'deporte';
 }
 
+// Fila «Prendas fijas» del generador.
+function renderLocks() {
+  const box = $('#look-locks');
+  if (!box) return;
+  const items = lockedItems();
+  box.innerHTML = `${items.map(i => `<span class="lock-chip">
+      <span class="lock-chip-photo">${thumb(i)}</span>
+      <span class="lock-chip-name">${esc(i.name)}</span>
+      <button type="button" class="lock-chip-remove" data-unlock="${i.id}" aria-label="Quitar ${esc(i.name)}">${icon('close')}</button>
+    </span>`).join('')}
+    <button type="button" class="btn btn-sm" data-pick-lock>${icon('lock')}${items.length ? 'Fijar otra' : 'Fijar una prenda'}</button>
+    ${items.length ? '' : '<span class="muted small">Elige una prenda que quieras llevar sí o sí y el resto se combina con ella.</span>'}`;
+}
+
+const PICK_GROUPS = [
+  ['bottom', 'Pantalones y faldas'], ['top', 'Camisetas y camisas'], ['mid', 'Jerséis'], ['outer', 'Chaquetas y abrigos'],
+  ['onepiece', 'Vestidos y monos'], ['shoes', 'Calzado'], ['accessory', 'Accesorios'],
+];
+let picker;
+function openPicker() {
+  if (!picker) {
+    picker = el(`<dialog class="sheet sheet-wide" aria-labelledby="lock-pick-title">
+      <header class="sheet-head"><h2 id="lock-pick-title">Fijar una prenda</h2><button type="button" class="btn btn-plain" data-close>Cerrar</button></header>
+      <div class="sheet-body"></div>
+    </dialog>`);
+    document.body.append(picker);
+    picker.querySelector('[data-close]').addEventListener('click', () => picker.close());
+    picker.addEventListener('click', e => {
+      if (e.target === picker) return picker.close();
+      const tile = e.target.closest('.tile');
+      if (!tile) return;
+      const item = app.item(tile.dataset.id);
+      if (isLocked(item.id)) unlock(item.id); else lock(item);
+      picker.close();
+      generate();
+    });
+  }
+  const body = picker.querySelector('.sheet-body');
+  body.innerHTML = PICK_GROUPS.map(([g, label]) => {
+    const items = app.state.items.filter(i => GROUP[i.category] === g);
+    return items.length ? `<h3 class="lock-pick-group">${label}</h3><div class="grid">${items.map(i => itemTile(i, { selected: isLocked(i.id) })).join('')}</div>` : '';
+  }).join('') || emptyState('Aún no tienes prendas', 'Añádelas en Armario.');
+  picker.showModal();
+}
+
+const lockButton = item => `<button type="button" class="btn btn-sm" data-lock="${item.id}" aria-pressed="${isLocked(item.id)}">${icon('lock')}${isLocked(item.id) ? 'Fijada · quitar' : 'Fijar esta prenda'}</button>`;
+
 const tryButton = attr => (app.use('tryon') ? `<button type="button" class="btn btn-sm" ${attr}>Probar</button>` : '');
 
 function renderSuggested(none = false, occasion = 'diario') {
+  const fixed = lockedItems();
   $('#looks-suggested').innerHTML = none
-    ? `<p class="muted">${occasion !== 'diario'
+    ? `<p class="muted">${fixed.length
+      ? `No encuentro con qué combinar ${fixed.map(i => `«${esc(i.name)}»`).join(' y ')} con estos filtros. Prueba a poner la temporada o la formalidad en «Cualquiera».`
+      : occasion !== 'diario'
       ? `Necesitas al menos una parte de arriba y una de abajo con la etiqueta «${tagLabel(occasion)}». Añádela en la ficha de tus prendas.`
       : 'Necesitas al menos una parte de arriba y una de abajo (o un vestido) que encajen con los filtros.'}</p>`
     : suggested.map((l, i) => lookCard(l, `${tryButton(`data-try="${i}"`)}<button type="button" class="btn btn-sm btn-primary" data-save="${i}">Guardar</button>`)).join('');
@@ -145,6 +220,13 @@ const service = {
     app.emit('looks:changed');
     return look;
   },
+  // Abre Looks con solo esta prenda fijada y genera combinaciones a su alrededor.
+  lookWith(item) {
+    locked.clear();
+    lock(item);
+    app.show('looks');
+    generate();
+  },
   async update(id, data) {
     const look = await api('PUT', '/api/looks/' + id, data);
     Object.assign(app.state.looks.find(l => l.id === id), look);
@@ -161,7 +243,24 @@ export default {
     app.on('looks:changed', () => $('#looks-saved') && renderSaved());
     app.on('items:changed', () => { if ($('#looks-saved')) { renderSaved(); renderOccasions(); } });
     // La prenda borrada desaparece también de los looks en memoria (el servidor ya la quitó).
-    app.on('item:deleted', id => app.state.looks.forEach(l => { l.itemIds = l.itemIds.filter(x => x !== id); }));
+    app.on('item:deleted', id => {
+      app.state.looks.forEach(l => { l.itemIds = l.itemIds.filter(x => x !== id); });
+      unlock(id);
+    });
+    // En la ficha de prenda: «Crear look con esta prenda».
+    app.use('wardrobe')?.addFormTool({
+      mount(container, form) {
+        const btn = el(`<button type="button" class="btn">${icon('lock')}Crear look con esta prenda</button>`);
+        container.append(btn);
+        let current = null;
+        // Solo para prendas ya guardadas.
+        form.on('open', item => { current = item; btn.hidden = !item; });
+        btn.addEventListener('click', () => {
+          container.closest('dialog')?.close();
+          service.lookWith(current);
+        });
+      },
+    });
   },
 
   mount(v) {
@@ -192,6 +291,7 @@ export default {
             <select id="look-season" class="select"><option value="">Cualquiera</option><option value="primavera">Primavera</option><option value="verano">Verano</option><option value="otoño">Otoño</option><option value="invierno">Invierno</option></select>
           </label>
         </div>
+        <div class="look-locks" id="look-locks" aria-label="Prendas fijas"></div>
         <div class="actions"><button type="button" id="looks-generate" class="btn btn-primary">Generar 3 combinaciones</button></div>
       </section>
       <div id="looks-suggested" class="looks-list"></div>
@@ -201,13 +301,22 @@ export default {
     // En el deporte la formalidad no aplica.
     $('#look-occasion').addEventListener('change', e => { $('#look-formality-field').hidden = e.target.value === 'deporte'; });
     renderOccasions();
+    renderLocks();
     // Al tocar una prenda del inventario, su descripción aparece debajo, dentro de la misma tarjeta.
     attachInventory(v.body, id => app.item(id), {
-      onSelect: (item, slot) => { slot.closest('.look').querySelector('.look-detail').innerHTML = itemDetails(item); },
+      onSelect: (item, slot) => { slot.closest('.look').querySelector('.look-detail').innerHTML = itemDetails(item) + lockButton(item); },
     });
     v.body.addEventListener('click', async e => {
       const t = e.target.closest('button');
       if (!t) return;
+      if (t.dataset.pickLock !== undefined) return openPicker();
+      if (t.dataset.unlock) return unlock(t.dataset.unlock);
+      if (t.dataset.lock) {
+        const item = app.item(t.dataset.lock);
+        if (isLocked(item.id)) unlock(item.id); else lock(item);
+        t.outerHTML = lockButton(item);
+        return isLocked(item.id) && toast('Fijada: genera de nuevo para combinar a su alrededor');
+      }
       const tryon = app.use('tryon');
       if (t.dataset.try !== undefined) return tryon?.open(suggested[t.dataset.try].itemIds);
       if (t.dataset.trySaved) { const look = app.state.looks.find(l => l.id === t.dataset.trySaved); return tryon?.open(look.itemIds, look); }
