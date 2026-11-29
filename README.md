@@ -96,7 +96,7 @@ Want to build one? Copy [`docs/module-template`](docs/module-template) into `mod
 
 ## Status
 
-Early but usable. The interface is in Spanish for now; translations are one of the first things we'd love help with. The mannequin try-on is experimental: flat photos never look like clothes being worn.
+Version 0.2.0 — early but usable (see [CHANGELOG.md](CHANGELOG.md)). The interface is in Spanish for now; translations are one of the first things we'd love help with. The mannequin try-on is experimental: flat photos never look like clothes being worn.
 
 ## License
 
