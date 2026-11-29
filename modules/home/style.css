@@ -2,6 +2,10 @@
 .home-clock { font-size: 28px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .home-date { align-self: center; }
 
+.home-week-head { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.home-week-head b { min-width: 9em; text-align: center; }
+.home-week-spacer { flex: 1; }
+.home-week-head .icon { width: 16px; height: 16px; }
 .home-week {
   display: grid; grid-template-columns: repeat(7, 1fr) auto; align-items: center; gap: 6px; padding: 8px;
   border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
@@ -72,6 +76,9 @@
   .home-date { display: none; }
 }
 @media (max-width: 520px) {
+  .home-week-head { flex-wrap: wrap; }
+  .home-week-spacer { display: none; }
+  #home-week-plan { width: 100%; justify-content: center; }
   .home-day { min-height: 46px; font-size: var(--fs-small); }
   .home-rail { grid-auto-columns: 86%; }
   .home-copy { padding: 22px !important; }

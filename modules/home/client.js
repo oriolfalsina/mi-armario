@@ -7,6 +7,7 @@ import { CATEGORIES } from '/core/client/catalog.js';
 
 let app;
 let selected = null;       // día elegido (YYYY-MM-DD)
+let offset = 0;            // semanas respecto a la actual (-1 pasada, 1 la que viene)
 const proposals = {};      // día → ids propuestos (se mantienen hasta pedir «otra»)
 
 const iso = d => d.toLocaleDateString('sv');
@@ -18,7 +19,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 function week() {
   const now = new Date();
   const monday = new Date(now);
-  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7) + offset * 7);
   return Array.from({ length: 7 }, (_, k) => { const d = new Date(monday); d.setDate(monday.getDate() + k); return d; });
 }
 
@@ -40,6 +41,10 @@ function renderWeek() {
   const fresh = app.state.items.filter(i => !i.draft && !(i.wears || []).length).length;
   const drafts = app.state.items.filter(i => i.draft).length;
   const planned = days.filter(d => plan()[iso(d)] || wornOn(iso(d)).length).length;
+  const short = d => d.toLocaleDateString('es', { day: 'numeric', month: 'short' }).replace('.', '');
+  $('#home-week-label').textContent = { 0: 'Esta semana', 1: 'La semana que viene', '-1': 'La semana pasada' }[offset]
+    ?? `Semana del ${short(days[0])} al ${short(days[6])}`;
+  $('#home-week-plan').hidden = !app.use('stylist') || iso(days[6]) < today;
   $('#home-week').innerHTML = days.map(d => {
     const key = iso(d);
     const mark = plan()[key] || wornOn(key).length;
@@ -61,13 +66,14 @@ function renderDay() {
   const isToday = date === todayIso();
   const isPast = date < todayIso();
   const worn = wornOn(date);
-  const planned = plan()[date]?.itemIds;
+  const day = plan()[date];
+  const planned = day?.itemIds;
   const ids = worn.length ? worn.map(i => i.id) : planned || (isPast ? [] : propose(date));
   const look = ids.map(id => app.item(id)).filter(Boolean);
   const d = new Date(date + 'T12:00');
   const title = isToday ? 'Hoy' : cap(d.toLocaleDateString('es', { weekday: 'long', day: 'numeric' }));
   const [label, text] = worn.length ? ['Lo que llevaste', 'Registrado con «Me lo he puesto hoy».']
-    : planned ? ['Look elegido', isToday ? 'Es lo que tenías pensado para hoy.' : 'Ya tienes conjunto para este día.']
+    : planned ? [day.name || 'Look elegido', day.why || (isToday ? 'Es lo que tenías pensado para hoy.' : 'Ya tienes conjunto para este día.')]
     : isPast ? ['Sin registrar', 'Ese día no marcaste qué te pusiste.']
     : look.length ? ['Propuesta', 'Una combinación de temporada hecha con tu ropa. Elígela, pide otra o pregunta al estilista.']
     : ['Sin propuesta', 'Necesitas al menos una parte de arriba y una de abajo con foto para esta temporada.'];
@@ -140,6 +146,13 @@ export default {
   mount(v) {
     v.actions.innerHTML = `<span class="home-clock" id="home-clock"></span><span class="home-date muted" id="home-date"></span>`;
     v.body.innerHTML = `
+      <div class="home-week-head">
+        <button type="button" class="btn btn-sm" data-week="-1" aria-label="Semana anterior">‹</button>
+        <b id="home-week-label"></b>
+        <button type="button" class="btn btn-sm" data-week="1" aria-label="Semana siguiente">›</button>
+        <span class="home-week-spacer"></span>
+        <button type="button" class="btn btn-sm" id="home-week-plan">${icon('chat')}Planificar la semana con el estilista</button>
+      </div>
       <nav class="home-week" id="home-week" aria-label="Semana"></nav>
       <section class="home-today" aria-live="polite">
         <div class="group home-copy" id="home-copy"></div>
@@ -152,6 +165,18 @@ export default {
       <div class="home-rail" id="home-rail"></div>`;
 
     v.body.addEventListener('click', async e => {
+      const wk = e.target.closest('[data-week]');
+      if (wk) {
+        offset += Number(wk.dataset.week);
+        const days = week().map(iso);
+        selected = days.includes(todayIso()) ? todayIso() : days[0];
+        renderWeek(); renderDay(); return;
+      }
+      if (e.target.closest('#home-week-plan')) {
+        const days = week().map(iso).filter(d => d >= todayIso());
+        const fmt = d => new Date(d + 'T12:00').toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+        return app.use('stylist')?.ask(`Planifica mis looks del ${fmt(days[0])} al ${fmt(days.at(-1))}: un conjunto distinto cada día, sin repetir la parte de arriba, con calzado, y guárdalos en el plan.`);
+      }
       const day = e.target.closest('[data-day]');
       if (day) { selected = day.dataset.day; renderWeek(); renderDay(); return; }
       const rail = e.target.closest('[data-rail]');

@@ -186,6 +186,62 @@ const TOOLS = [
     },
   },
   {
+    name: 'ver_plan',
+    description: 'Muestra el plan de looks por día (lo planificado y lo que se puso cada día) entre dos fechas. Úsala antes de planificar para no repetir.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        desde: { type: 'string', description: 'YYYY-MM-DD (por defecto, hace 7 días).' },
+        hasta: { type: 'string', description: 'YYYY-MM-DD (por defecto, dentro de 14 días).' },
+      },
+    },
+    async run({ desde, hasta } = {}) {
+      const s = await state();
+      const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('sv'); };
+      const from = desde || day(-7), to = hasta || day(14);
+      const name = id => s.items.find(i => i.id === id)?.name || '(prenda borrada)';
+      const dates = new Set([...Object.keys(s.plan || {}), ...s.items.flatMap(i => i.wears || [])]);
+      const out = [...dates].filter(d => d >= from && d <= to).sort().map(d => ({
+        fecha: d,
+        dia: new Date(d + 'T12:00').toLocaleDateString('es', { weekday: 'long' }),
+        planificado: s.plan?.[d] ? { nombre: s.plan[d].name, prendas: s.plan[d].itemIds.map(name), motivo: s.plan[d].why } : undefined,
+        puesto: s.items.filter(i => (i.wears || []).includes(d)).map(i => i.name),
+      }));
+      return [text({ hoy: day(0), desde: from, hasta: to, dias: out })];
+    },
+  },
+  {
+    name: 'planificar_dia',
+    description: 'Guarda el conjunto de un día en el plan de la semana (se ve en Inicio). Sustituye lo que hubiera ese día.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        fecha: { type: 'string', description: 'YYYY-MM-DD' },
+        prendas: { type: 'array', items: { type: 'string' }, minItems: 1, description: 'Ids de las prendas.' },
+        nombre: { type: 'string', description: 'Nombre corto, p. ej. «Lunes de oficina».' },
+        motivo: { type: 'string', description: 'Una frase: por qué ese conjunto ese día.' },
+      },
+      required: ['fecha', 'prendas'],
+    },
+    async run({ fecha, prendas, nombre, motivo }) {
+      const s = await state();
+      const missing = prendas.filter(id => !s.items.some(i => i.id === id));
+      if (missing.length) throw new Error(`Estas prendas no existen: ${missing.join(', ')}. Consulta ver_armario.`);
+      await api('PUT', '/api/plan/' + fecha, { itemIds: [...new Set(prendas)], name: nombre, why: motivo });
+      return [text(`Planificado ${fecha}${nombre ? ` («${nombre}»)` : ''}.`)];
+    },
+  },
+  {
+    name: 'quitar_plan',
+    description: 'Quita el conjunto planificado de un día.',
+    inputSchema: { type: 'object', properties: { fecha: { type: 'string', description: 'YYYY-MM-DD' } }, required: ['fecha'] },
+    async run({ fecha }) {
+      await ensureApp();
+      await api('DELETE', '/api/plan/' + fecha);
+      return [text(`Quitado el plan del ${fecha}.`)];
+    },
+  },
+  {
     name: 'ver_looks',
     description: 'Lista los looks guardados, con sus prendas, para no repetir y aprender qué le gusta a la persona.',
     inputSchema: { type: 'object', properties: {} },
@@ -222,7 +278,8 @@ const INSTRUCTIONS = `Mi Armario es una app local con la ropa de la persona. Par
 2. Usa solo prendas que existan. Un conjunto lleva base + abajo (o una pieza única) y calzado si lo hay; la capa intermedia va encima de una base; en verano, sin jersey ni abrigo.
 3. Ten en cuenta el tipo de cuerpo, la formalidad de la ocasión y no mezcles más de una prenda protagonista (estampada o de color fuerte).
 4. Explica en pocas palabras por qué funciona y guarda con guardar_look solo si la persona lo pide.
-5. Si te piden completar prendas, usa ver_armario con por_completar, mira sus fotos y rellena cada ficha con completar_prenda.
+5. Para planificar la semana: mira ver_plan (no repitas la parte de arriba en días seguidos ni lo de la semana anterior), usa el calzado y guarda cada día con planificar_dia.
+6. Si te piden completar prendas, usa ver_armario con por_completar, mira sus fotos y rellena cada ficha con completar_prenda.
 Responde en español.`;
 
 // ── Protocolo MCP (JSON-RPC 2.0 por stdio) ─────────────────────────────────────

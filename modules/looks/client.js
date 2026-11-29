@@ -29,8 +29,8 @@ function unlock(id) {
   renderLocks();
 }
 
-// Las prendas «por completar» (fotos en ráfaga) no entran hasta que tengan ficha.
-const ready = () => app.state.items.filter(i => !i.draft);
+// No entran las prendas «por completar» (fotos en ráfaga) ni las que has decidido dejar ir en Orden.
+const ready = () => app.state.items.filter(i => !i.draft && i.review?.decision !== 'letgo');
 
 // occasion: «diario» deja fuera la ropa solo de deporte; una etiqueta (deporte, casa, trabajo…) usa solo prendas con ella.
 function candidates(season, level, occasion = 'diario') {

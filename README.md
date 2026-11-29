@@ -6,7 +6,7 @@
 
 ## Features
 
-- **Home** — your week of looks: the outfit for each day (suggested by the generator, chosen by you, or what you wore), reminders and an illustrated card for every section.
+- **Home** — your week of looks (move between weeks and ask the stylist to plan a whole week): the outfit for each day (suggested by the generator, chosen by you, or what you wore), reminders and an illustrated card for every section.
 - **Two looks** — «Ambiente» (dark, with a background tinted by the colors of your clothes and a bottom dock) or «Clásico». Choose in Settings.
 - **Stylist** — chat with Claude about your clothes (see below).
 - **Wardrobe** — your garments with photos: automatic cutout with Apple Vision on macOS (like «Copy subject»), plain-background removal, cleanup of stray pixels, iPhone HEIC photos (macOS), and a detailed card for each item. Up to two colors and tags (sport, home, work…) per item; filter by color or tag and sort by color, type or how often you wear things.
@@ -37,7 +37,7 @@ Your data lives in `data/` (cards in `db.json`, photos in `images/`) and is excl
 
 Optional. `mcp/server.js` is a dependency-free [MCP](https://modelcontextprotocol.io) server that lets a compatible assistant (Claude Desktop, Claude Code…) read your clothes, their photos, your profile and your looks, and save the outfits it suggests. It uses the AI from your own subscription: the app never calls any API. If the app isn't running, the server starts it in the background.
 
-Tools: `ver_armario`, `ver_fotos`, `ver_looks`, `guardar_look` and `completar_prenda`.
+Tools: `ver_armario`, `ver_fotos`, `ver_looks`, `guardar_look`, `completar_prenda`, `ver_plan`, `planificar_dia` and `quitar_plan`.
 
 - **Claude Code:** open this folder and approve the `mi-armario` server from `.mcp.json`.
 - **Claude Desktop:** add this to `~/Library/Application Support/Claude/claude_desktop_config.json`, with the full path to Node (`which node`) and to this folder:

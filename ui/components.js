@@ -89,7 +89,7 @@ const FLAT_ROWS = [['outer', 'mid', 'top', 'onepiece'], ['bottom'], ['shoes']];
 export function flatLay(items, emptyText = '') {
   const list = items.filter(i => i?.image);
   if (!list.length) return emptyText ? `<p class="flat-lay-empty">${esc(emptyText)}</p>` : '';
-  const img = i => `<img class="${/\.jpe?g$/i.test(i.image) ? 'blend' : ''}" src="/images/${esc(i.image)}" alt="${esc(i.name)}">`;
+  const img = i => `<img class="${/\.jpe?g$/i.test(i.image) ? 'blend' : ''}" src="/images/${esc(i.image)}" alt="${esc(i.name)}" onerror="this.remove()">`;
   const rows = FLAT_ROWS
     .map((groups, r) => [r, list.filter(i => groups.includes(GROUP[i.category]))])
     .filter(([, row]) => row.length)

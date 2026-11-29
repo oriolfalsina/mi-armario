@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const TOOLS = ['ver_armario', 'ver_fotos', 'ver_looks', 'guardar_look', 'completar_prenda'].map(t => `mcp__mi-armario__${t}`);
+const TOOLS = ['ver_armario', 'ver_fotos', 'ver_looks', 'guardar_look', 'completar_prenda', 'ver_plan', 'planificar_dia', 'quitar_plan'].map(t => `mcp__mi-armario__${t}`);
 
 const PROMPT = `Eres el estilista personal de la app Mi Armario. Hablas en español, con frases cortas y un tono cercano.
 Solo puedes ver la ropa de la persona con las herramientas de Mi Armario: úsalas antes de proponer nada y no inventes prendas.
@@ -18,6 +18,7 @@ Para combinar: base + abajo (o una pieza única), capa intermedia encima de una 
 Cada vez que propongas un conjunto, termina esa propuesta con una línea exactamente así (con los ids de ver_armario):
 LOOK: Nombre corto | id1, id2, id3
 La app convierte esa línea en una tarjeta con las fotos y un botón para guardarlo, así que no llames a guardar_look salvo que la persona te pida guardarlo tú.
+Si te piden planificar días o la semana, mira primero ver_plan, varía las prendas (sin repetir la parte de arriba en días seguidos), incluye calzado y guarda cada día con planificar_dia; al acabar, resume la semana día a día en una lista corta y no hace falta añadir líneas LOOK.
 Si te piden completar prendas «por completar», mira sus fotos (de 8 en 8) y rellena cada ficha con completar_prenda: categoría, colores, estampado, temporadas, formalidad y unas notas; marca o material solo si se ven. Al acabar, resume en una lista qué has rellenado.
 Si te preguntan qué comprar, di qué falta y por qué, sin marcas ni tiendas concretas salvo que las pidan.`;
 

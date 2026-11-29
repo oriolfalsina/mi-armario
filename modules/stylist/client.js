@@ -19,7 +19,7 @@ const SUGGESTIONS = [
 ];
 const TOOL_TEXT = {
   ver_armario: 'Mirando tu armario…', ver_fotos: 'Mirando las fotos…', ver_looks: 'Repasando tus looks…', guardar_look: 'Guardando el look…',
-  completar_prenda: 'Rellenando fichas…',
+  completar_prenda: 'Rellenando fichas…', ver_plan: 'Mirando tu semana…', planificar_dia: 'Planificando…', quitar_plan: 'Quitando un día…',
 };
 
 // ── Texto: markdown sencillo y tarjetas de look ────────────────────────────────
@@ -105,7 +105,7 @@ async function send(text) {
   renderLog();
   setBusy(true, 'Pensando…');
   busy = new AbortController();
-  let savedLook = false, editedItems = false;
+  let savedLook = false, editedItems = false, editedPlan = false;
   try {
     const res = await fetch('/api/stylist/chat', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: busy.signal,
@@ -133,6 +133,7 @@ async function send(text) {
           setBusy(true, TOOL_TEXT[ev.name] || 'Consultando…');
           if (ev.name === 'guardar_look') savedLook = true;
           if (ev.name === 'completar_prenda') editedItems = true;
+          if (ev.name === 'planificar_dia' || ev.name === 'quitar_plan') editedPlan = true;
         } else if (ev.type === 'error') {
           reply.text += `${reply.text ? '\n\n' : ''}No he podido responder: ${ev.message}`;
         } else if (ev.type === 'done') {
@@ -149,10 +150,11 @@ async function send(text) {
     renderLog();
     setBusy(false);
     // Si Claude ha guardado un look, la pestaña Looks lo muestra sin recargar.
-    if (savedLook || editedItems) {
+    if (savedLook || editedItems || editedPlan) {
       const fresh = await api('GET', '/api/state');
       if (savedLook) { app.state.looks = fresh.looks; app.emit('looks:changed'); }
       if (editedItems) { app.state.items = fresh.items; app.emit('items:changed'); }
+      if (editedPlan) { app.state.plan = fresh.plan; app.emit('looks:changed'); }
     }
   }
 }

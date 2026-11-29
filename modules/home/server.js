@@ -13,9 +13,9 @@ export function register({ router, db, save, readJson, events, HttpError }) {
 
   router.put('/api/plan/:date', async ({ req, params }) => {
     if (!DATE.test(params.date)) throw new HttpError(400, 'Fecha no válida');
-    const { itemIds } = await readJson(req);
+    const { itemIds, name, why } = await readJson(req);
     if (!Array.isArray(itemIds) || !itemIds.length) throw new HttpError(400, 'Faltan prendas');
-    db.plan[params.date] = { itemIds: itemIds.filter(id => db.items.some(i => i.id === id)) };
+    db.plan[params.date] = { itemIds: itemIds.filter(id => db.items.some(i => i.id === id)), ...(name && { name }), ...(why && { why }) };
     await save();
     return db.plan[params.date];
   });
