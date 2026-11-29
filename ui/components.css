@@ -67,6 +67,7 @@ input[type="range"] { width: 100%; }
 }
 .tile-photo img { width: 100%; height: 100%; object-fit: contain; }
 .tile:hover .tile-photo { box-shadow: 0 0 0 2px var(--fill-strong); }
+.draft-badge { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-size: var(--fs-micro); font-weight: 600; }
 .tile.is-selected .tile-photo { box-shadow: 0 0 0 3px var(--accent); }
 .tile-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile-meta { font-size: var(--fs-small); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -10,6 +10,7 @@
 - **Two looks** — «Ambiente» (dark, with a background tinted by the colors of your clothes and a bottom dock) or «Clásico». Choose in Settings.
 - **Stylist** — chat with Claude about your clothes (see below).
 - **Wardrobe** — your garments with photos: automatic cutout with Apple Vision on macOS (like «Copy subject»), plain-background removal, cleanup of stray pixels, iPhone HEIC photos (macOS), and a detailed card for each item. Up to two colors and tags (sport, home, work…) per item; filter by color or tag and sort by color, type or how often you wear things.
+- **Burst photos** — shoot garments one after another from your phone; each one is cut out and saved as «Por completar», and the stylist fills in the cards from the photos.
 - **"I wore this today"** — mark a garment or a whole look as worn to know what you really use.
 - **Looks** — outfit combinations generated with simple local rules (neutral base, one statement piece) for everyday or for any of your tags (e.g. sport), without mixing sportswear into everyday looks, and saved looks.
 - **Try-on** — an *inventory* view where every type of piece has its own slot (head, torso, hands, rings, feet…), a flat-lay view, and an experimental mannequin built from your measurements.
@@ -36,7 +37,7 @@ Your data lives in `data/` (cards in `db.json`, photos in `images/`) and is excl
 
 Optional. `mcp/server.js` is a dependency-free [MCP](https://modelcontextprotocol.io) server that lets a compatible assistant (Claude Desktop, Claude Code…) read your clothes, their photos, your profile and your looks, and save the outfits it suggests. It uses the AI from your own subscription: the app never calls any API. If the app isn't running, the server starts it in the background.
 
-Tools: `ver_armario`, `ver_fotos`, `ver_looks` and `guardar_look`.
+Tools: `ver_armario`, `ver_fotos`, `ver_looks`, `guardar_look` and `completar_prenda`.
 
 - **Claude Code:** open this folder and approve the `mi-armario` server from `.mcp.json`.
 - **Claude Desktop:** add this to `~/Library/Application Support/Claude/claude_desktop_config.json`, with the full path to Node (`which node`) and to this folder:

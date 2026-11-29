@@ -6,6 +6,7 @@ import { SEASONS, CATEGORIES, TAGS, tagsOf, tagLabel, tagIcon, categoryOptions }
 import { FAMILIES, familyIndex, familyOf, familiesOf, colorParts, lightness, dominantColor } from '/core/client/colors.js';
 import { prepareFile, removeBackground, cleanSpecks } from '/core/client/images.js';
 import { icon, itemTile, emptyState } from '/ui/components.js';
+import { openBurst, draftsNotice } from './burst.js';
 
 const FIELDS = ['name', 'category', 'formality', 'colors', 'pattern', 'material', 'brand', 'notes'];
 
@@ -64,11 +65,14 @@ const formApi = {
 };
 const emitForm = (event, data) => (formListeners.get(event) || []).forEach(fn => fn(data));
 
+let draftFilter = false; // solo las prendas «por completar»
+
 function renderGrid() {
   const q = norm($('#wardrobe-search').value);
   const cat = $('#wardrobe-cat').value;
   const items = app.state.items;
   const list = items.filter(i =>
+    (!draftFilter || i.draft) &&
     (!cat || i.category === cat) &&
     (!colorFilter || familiesOf(i).includes(colorFilter)) &&
     (!tagFilter || tagsOf(i).includes(tagFilter)) &&
@@ -85,6 +89,9 @@ function renderGrid() {
   $('#wardrobe-tags').innerHTML = usedTags.map(t =>
     `<button type="button" class="tag-chip" data-tag="${esc(t)}" aria-pressed="${tagFilter === t}">${icon(tagIcon(t))}${esc(tagLabel(t))}</button>`).join('');
   $('#wardrobe-tags').hidden = !usedTags.length;
+  $('#wardrobe-drafts').innerHTML = draftsNotice(app);
+  if (draftFilter && !items.some(i => i.draft)) draftFilter = false;
+  $('#wardrobe-drafts [data-drafts]')?.setAttribute('aria-pressed', draftFilter);
   $('#wardrobe-toolbar').hidden = !items.length;
   $('#wardrobe-count').textContent = items.length ? `${list.length} de ${items.length} prendas` : '';
   $('#wardrobe-grid').innerHTML = items.length
@@ -164,6 +171,7 @@ async function submit(e) {
   data.formality = Number(data.formality) || 2;
   data.seasons = $$('[name=seasons]:checked', form).map(cb => cb.value);
   data.tags = [...formTags];
+  data.draft = false; // guardada a mano: ya no está «por completar»
   if (pendingImage) {
     data.image = pendingImage;
     data.swatch = await dominantColor(pendingImage).catch(() => null);
@@ -353,8 +361,11 @@ export default {
 
   mount(v) {
     view = v;
+    v.actions.append(el(`<button type="button" class="btn" data-burst-open>${icon('camera')}Fotos en ráfaga</button>`));
     v.actions.append(el(`<button type="button" class="btn btn-primary" data-add>${icon('plus')}Añadir prenda</button>`));
+    v.actions.querySelector('[data-burst-open]').addEventListener('click', () => openBurst(app));
     v.body.innerHTML = `
+      <div id="wardrobe-drafts"></div>
       <div class="toolbar" id="wardrobe-toolbar">
         <label class="search">${icon('search')}<input id="wardrobe-search" class="input" type="search" placeholder="Buscar por nombre, color, marca…" aria-label="Buscar prendas"></label>
         <select id="wardrobe-cat" class="select" aria-label="Categoría"><option value="">Todas las categorías</option>${categoryOptions()}</select>
@@ -365,6 +376,10 @@ export default {
       <div class="tag-chips" id="wardrobe-tags" role="group" aria-label="Filtrar por etiqueta"></div>
       <div id="wardrobe-grid" class="grid"></div>`;
     $('#wardrobe-search').addEventListener('input', renderGrid);
+    $('#wardrobe-drafts').addEventListener('click', e => {
+      if (e.target.closest('[data-drafts]')) { draftFilter = !draftFilter; renderGrid(); }
+      if (e.target.closest('[data-drafts-ask]')) app.use('stylist')?.ask('Completa las prendas por completar: mira sus fotos y rellena sus fichas.');
+    });
     $('#wardrobe-cat').addEventListener('change', renderGrid);
     $('#wardrobe-sort').addEventListener('change', renderGrid);
     $('#wardrobe-tags').addEventListener('click', e => {

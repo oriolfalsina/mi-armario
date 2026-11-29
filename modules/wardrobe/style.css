@@ -23,3 +23,20 @@
 .wear-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); }
 .wear-row p { flex: 1; min-width: 180px; }
 .tag-editor { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+
+/* Fotos en ráfaga y prendas por completar. */
+.burst-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.burst-buttons .btn { min-height: 52px; padding: 0 20px; }
+.burst-buttons .icon { width: 20px; height: 20px; }
+.burst-queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.burst-row { display: flex; align-items: center; gap: 12px; }
+.burst-thumb { display: grid; place-items: center; width: 52px; height: 62px; flex: none; padding: 4px; border-radius: 8px; background: var(--paper, var(--fill)); color: #8E8E93; }
+.burst-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.burst-thumb .icon { width: 22px; height: 22px; }
+.burst-row[data-state="ok"] .burst-status { color: var(--success); }
+.burst-row[data-state="err"] .burst-status { color: var(--danger); }
+.burst-sheet .sheet-foot .btn .icon { width: 18px; height: 18px; }
+.drafts-notice { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-soft); }
+.drafts-actions { display: flex; gap: 6px; }
+.drafts-actions .icon { width: 16px; height: 16px; }
+.drafts-notice [aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }

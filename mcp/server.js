@@ -60,7 +60,7 @@ function describe(item) {
     id: item.id,
     nombre: item.name,
     categoria: CATEGORIES[item.category] || item.category,
-    capa: GROUP[item.category] || 'accessory',
+    capa: item.category ? GROUP[item.category] || 'accessory' : 'sin categoría',
     colores: item.colors || undefined,
     estampado: item.pattern || undefined,
     material: item.material || undefined,
@@ -72,6 +72,7 @@ function describe(item) {
     ultima_vez: wears.at(-1),
     notas: item.notes || undefined,
     foto: !!item.image,
+    por_completar: item.draft || undefined,
   };
 }
 
@@ -114,12 +115,14 @@ const TOOLS = [
         capa: { type: 'string', enum: Object.keys(LAYERS), description: 'Solo prendas de esta capa.' },
         temporada: { type: 'string', enum: SEASONS, description: 'Solo prendas válidas para esta temporada (las que no indican temporada también entran).' },
         etiqueta: { type: 'string', description: 'Solo prendas con esta etiqueta (p. ej. trabajo, deporte, fiesta).' },
+        por_completar: { type: 'boolean', description: 'Solo las prendas «por completar» (subidas en ráfaga, sin ficha).' },
       },
     },
-    async run({ capa, temporada, etiqueta } = {}) {
+    async run({ capa, temporada, etiqueta, por_completar } = {}) {
       const s = await state();
       const items = s.items.filter(i =>
-        (!capa || (GROUP[i.category] || 'accessory') === capa)
+        (!por_completar || i.draft)
+        && (!capa || (GROUP[i.category] || 'accessory') === capa)
         && (!temporada || !i.seasons?.length || i.seasons.includes(temporada))
         && (!etiqueta || tagsOf(i).some(t => t === etiqueta || tagLabel(t).toLowerCase() === etiqueta.toLowerCase())));
       return [text({ perfil: profileText(s.profile), capas: LAYERS, total: items.length, prendas: items.map(describe) })];
@@ -145,6 +148,41 @@ const TOOLS = [
         out.push({ type: 'image', data, mimeType: mime });
       }
       return out;
+    },
+  },
+  {
+    name: 'completar_prenda',
+    description: 'Rellena o corrige la ficha de una prenda (sobre todo las «por completar»). Mira antes su foto con ver_fotos y no inventes marca ni material si no se ven. Al completarla deja de estar «por completar».',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string', description: 'Id de la prenda.' },
+        nombre: { type: 'string', description: 'Nombre corto y descriptivo, p. ej. «Botines chelsea marrones».' },
+        categoria: { type: 'string', enum: Object.keys(CATEGORIES) },
+        colores: { type: 'string', description: 'Uno o dos colores, p. ej. «azul marino» o «blanco y azul marino».' },
+        estampado: { type: 'string', description: 'liso, rayas, cuadros, estampado gráfico…' },
+        material: { type: 'string' },
+        marca: { type: 'string' },
+        temporadas: { type: 'array', items: { type: 'string', enum: SEASONS } },
+        formalidad: { type: 'integer', minimum: 1, maximum: 5, description: '1 muy casual · 3 arreglado · 5 muy formal.' },
+        etiquetas: { type: 'array', items: { type: 'string' }, description: 'Para qué es: deporte, casa, trabajo, playa, fiesta, viaje…' },
+        notas: { type: 'string', description: 'Una o dos frases: cómo es y con qué combina.' },
+      },
+      required: ['id'],
+    },
+    async run({ id, nombre, categoria, colores, estampado, material, marca, temporadas, formalidad, etiquetas, notas }) {
+      const s = await state();
+      const item = s.items.find(i => i.id === id);
+      if (!item) throw new Error(`No existe la prenda ${id}. Consulta ver_armario.`);
+      const patch = Object.fromEntries(Object.entries({
+        name: nombre, category: categoria, colors: colores, pattern: estampado, material, brand: marca,
+        seasons: temporadas, formality: formalidad, tags: etiquetas, notes: notas,
+      }).filter(([, v]) => v !== undefined));
+      // Completa solo si ya tiene lo básico para entrar en los looks.
+      const category = patch.category ?? item.category;
+      if (category && (patch.seasons ?? item.seasons)?.length) patch.draft = false;
+      const saved = await api('PUT', '/api/items/' + id, patch);
+      return [text(`Ficha de «${saved.name}» guardada${saved.draft ? ' (sigue «por completar»: falta categoría o temporadas)' : ''}.`)];
     },
   },
   {
@@ -184,6 +222,7 @@ const INSTRUCTIONS = `Mi Armario es una app local con la ropa de la persona. Par
 2. Usa solo prendas que existan. Un conjunto lleva base + abajo (o una pieza única) y calzado si lo hay; la capa intermedia va encima de una base; en verano, sin jersey ni abrigo.
 3. Ten en cuenta el tipo de cuerpo, la formalidad de la ocasión y no mezcles más de una prenda protagonista (estampada o de color fuerte).
 4. Explica en pocas palabras por qué funciona y guarda con guardar_look solo si la persona lo pide.
+5. Si te piden completar prendas, usa ver_armario con por_completar, mira sus fotos y rellena cada ficha con completar_prenda.
 Responde en español.`;
 
 // ── Protocolo MCP (JSON-RPC 2.0 por stdio) ─────────────────────────────────────

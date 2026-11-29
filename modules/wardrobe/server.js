@@ -11,7 +11,9 @@ export function register({ router, db, save, newId, readJson, saveImage, deleteI
     const item = {
       id: newId(),
       name: body.name || 'Prenda sin nombre',
-      category: body.category || 'camiseta',
+      // Las fotos en ráfaga llegan sin ficha («por completar») y pueden no tener categoría aún.
+      category: body.category || (body.draft ? '' : 'camiseta'),
+      draft: !!body.draft,
       colors: body.colors || '', pattern: body.pattern || '', material: body.material || '',
       seasons: body.seasons || [], formality: Number(body.formality) || 2,
       brand: body.brand || '', notes: body.notes || '', favorite: false,

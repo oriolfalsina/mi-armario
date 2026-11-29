@@ -37,7 +37,8 @@ function propose(date, again = false) {
 function renderWeek() {
   const days = week();
   const today = todayIso();
-  const fresh = app.state.items.filter(i => !(i.wears || []).length).length;
+  const fresh = app.state.items.filter(i => !i.draft && !(i.wears || []).length).length;
+  const drafts = app.state.items.filter(i => i.draft).length;
   const planned = days.filter(d => plan()[iso(d)] || wornOn(iso(d)).length).length;
   $('#home-week').innerHTML = days.map(d => {
     const key = iso(d);
@@ -49,6 +50,7 @@ function renderWeek() {
   }).join('') + `<div class="home-alerts">
       <a class="home-alert" href="#/tidy">${icon('tag')}<span><b>${fresh} sin estrenar</b><small>ver en Orden</small></span></a>
       <span class="home-alert">${icon('calendar')}<span><b>${planned} de 7</b><small>días con look</small></span></span>
+      ${drafts ? `<a class="home-alert" href="#/wardrobe">${icon('camera')}<span><b>${drafts} por completar</b><small>fotos en ráfaga</small></span></a>` : ''}
     </div>`;
 }
 

@@ -29,6 +29,9 @@ function unlock(id) {
   renderLocks();
 }
 
+// Las prendas «por completar» (fotos en ráfaga) no entran hasta que tengan ficha.
+const ready = () => app.state.items.filter(i => !i.draft);
+
 // occasion: «diario» deja fuera la ropa solo de deporte; una etiqueta (deporte, casa, trabajo…) usa solo prendas con ella.
 function candidates(season, level, occasion = 'diario') {
   const forOccasion = i => (occasion === 'diario' ? !isSportOnly(i) : tagsOf(i).includes(occasion));
@@ -42,9 +45,9 @@ function candidates(season, level, occasion = 'diario') {
     if (level === 'formal' && f < 3) return false;
     return true;
   };
-  const by = g => app.state.items.filter(i => GROUP[i.category] === g && (g === 'accessory' ? forOccasion(i) : fits(i)));
+  const by = g => ready().filter(i => GROUP[i.category] === g && (g === 'accessory' ? forOccasion(i) : fits(i)));
   // Debajo de un jersey vale cualquier camiseta o camisa, aunque sea «de verano».
-  const underLayer = app.state.items.filter(i => GROUP[i.category] === 'top' && (season ? candidates(null, level, occasion).top.includes(i) : fits(i)));
+  const underLayer = ready().filter(i => GROUP[i.category] === 'top' && (season ? candidates(null, level, occasion).top.includes(i) : fits(i)));
   // Capas según la temporada, por encima de lo que diga cada prenda: en verano nada de abrigo, chaqueta ni jersey;
   // en primavera, chaqueta ligera sí pero abrigo no.
   const layers = g => {

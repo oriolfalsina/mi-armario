@@ -19,6 +19,7 @@ const SUGGESTIONS = [
 ];
 const TOOL_TEXT = {
   ver_armario: 'Mirando tu armario…', ver_fotos: 'Mirando las fotos…', ver_looks: 'Repasando tus looks…', guardar_look: 'Guardando el look…',
+  completar_prenda: 'Rellenando fichas…',
 };
 
 // ── Texto: markdown sencillo y tarjetas de look ────────────────────────────────
@@ -83,7 +84,7 @@ function renderLog() {
     ? chat.messages.map(bubble).join('')
     : `<div class="chat-empty">
         <p class="muted">Pregúntame qué ponerte, pídeme looks para una ocasión o qué te falta. Miro tu armario y tus fotos antes de responder.</p>
-        <div class="chat-suggestions">${SUGGESTIONS.map(s => `<button type="button" class="tag-chip" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+        <div class="chat-suggestions">${(app.state.items.some(i => i.draft) ? ['Completa las prendas por completar', ...SUGGESTIONS] : SUGGESTIONS).map(s => `<button type="button" class="tag-chip" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>
       </div>`;
   log.scrollTop = log.scrollHeight;
 }
@@ -104,7 +105,7 @@ async function send(text) {
   renderLog();
   setBusy(true, 'Pensando…');
   busy = new AbortController();
-  let savedLook = false;
+  let savedLook = false, editedItems = false;
   try {
     const res = await fetch('/api/stylist/chat', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: busy.signal,
@@ -131,6 +132,7 @@ async function send(text) {
         } else if (ev.type === 'tool') {
           setBusy(true, TOOL_TEXT[ev.name] || 'Consultando…');
           if (ev.name === 'guardar_look') savedLook = true;
+          if (ev.name === 'completar_prenda') editedItems = true;
         } else if (ev.type === 'error') {
           reply.text += `${reply.text ? '\n\n' : ''}No he podido responder: ${ev.message}`;
         } else if (ev.type === 'done') {
@@ -147,7 +149,11 @@ async function send(text) {
     renderLog();
     setBusy(false);
     // Si Claude ha guardado un look, la pestaña Looks lo muestra sin recargar.
-    if (savedLook) { app.state.looks = (await api('GET', '/api/state')).looks; app.emit('looks:changed'); }
+    if (savedLook || editedItems) {
+      const fresh = await api('GET', '/api/state');
+      if (savedLook) { app.state.looks = fresh.looks; app.emit('looks:changed'); }
+      if (editedItems) { app.state.items = fresh.items; app.emit('items:changed'); }
+    }
   }
 }
 
@@ -172,6 +178,14 @@ export default {
   setup(a) {
     app = a;
     load();
+    // Otros módulos pueden abrir el chat con una pregunta (p. ej. «completa las prendas nuevas»).
+    app.provide('stylist', {
+      ask(text) {
+        app.show('stylist');
+        if ($('#chat-main')?.hidden) { toast('Inicia sesión en el estilista para que pueda ayudarte.'); return; }
+        send(text);
+      },
+    });
   },
 
   mount(v) {

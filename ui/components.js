@@ -33,6 +33,7 @@ export const ICONS = {
   fold: 'M3 7h18v4H3z M5 11v9h14v-9 M10 15h4',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v6 M12 7.6v.1',
   lock: 'M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  camera: 'M4 8.5h3.2l1.8-2.5h6l1.8 2.5H20v10.5H4z M12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4',
   chat: 'M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z M8.5 9.5h7 M8.5 12.5h4',
   // Etiquetas
   dumbbell: 'M6 7v10 M18 7v10 M3 10v4 M21 10v4 M6 12h12',
@@ -69,9 +70,9 @@ export const tagBadges = item => {
 // Molécula: tarjeta de prenda con foto (y etiquetas encima), nombre, colores y categoría.
 export const itemTile = (item, { selected = false } = {}) => `
   <button type="button" class="tile${selected ? ' is-selected' : ''}" data-id="${item.id}" aria-pressed="${selected}">
-    <span class="tile-photo">${thumb(item)}${tagBadges(item)}</span>
+    <span class="tile-photo">${thumb(item)}${tagBadges(item)}${item.draft ? '<span class="draft-badge">Por completar</span>' : ''}</span>
     <span class="tile-name">${esc(item.name)}</span>
-    <span class="tile-meta">${colorDots(item)}${esc(CATEGORIES[item.category] || item.category)}${item.wears?.length ? ` · ${item.wears.length}×` : ''}</span>
+    <span class="tile-meta">${colorDots(item)}${esc(CATEGORIES[item.category] || item.category || 'Sin categoría')}${item.wears?.length ? ` · ${item.wears.length}×` : ''}</span>
   </button>`;
 
 // Molécula: estado vacío con una acción opcional.
