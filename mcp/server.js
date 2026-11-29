@@ -82,6 +82,9 @@ function profileText(profile = {}) {
     estilo: profile.style || 'neutro',
     tipo_de_cuerpo: profile.bodyShape || 'sin calcular',
     medidas_cm: m ? { hombros: m.shoulders, pecho: m.bust, cintura: m.waist, cadera: m.hips } : 'sin medidas',
+    // Reglas de la persona: respétalas siempre al proponer o planificar.
+    dias_arreglado: (profile.dressUpDays || []).map(d => ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d]),
+    costumbres: profile.habits || undefined,
   };
 }
 
@@ -276,7 +279,7 @@ const TOOLS = [
 const INSTRUCTIONS = `Mi Armario es una app local con la ropa de la persona. Para crear conjuntos:
 1. Llama a ver_armario (filtra por temporada o etiqueta si la ocasión lo pide) y, si dudas de colores o estilo, a ver_fotos.
 2. Usa solo prendas que existan. Un conjunto lleva base + abajo (o una pieza única) y calzado si lo hay; la capa intermedia va encima de una base; en verano, sin jersey ni abrigo.
-3. Ten en cuenta el tipo de cuerpo, la formalidad de la ocasión y no mezcles más de una prenda protagonista (estampada o de color fuerte).
+3. Respeta siempre las costumbres y los días de ir arreglado del perfil (esos días, camisa o algo más formal). Ten en cuenta el tipo de cuerpo, la formalidad de la ocasión y no mezcles más de una prenda protagonista (estampada o de color fuerte).
 4. Explica en pocas palabras por qué funciona y guarda con guardar_look solo si la persona lo pide.
 5. Para planificar la semana: mira ver_plan (no repitas la parte de arriba en días seguidos ni lo de la semana anterior), usa el calzado y guarda cada día con planificar_dia.
 6. Si te piden completar prendas, usa ver_armario con por_completar, mira sus fotos y rellena cada ficha con completar_prenda.

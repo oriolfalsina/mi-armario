@@ -46,6 +46,14 @@ export default {
             <option value="masculino">Masculino</option>
           </select>
         </label>
+        <fieldset class="field pref-days"><legend>Días de ir arreglado</legend>
+          <div id="pref-dressup">${['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'].map((d, k) =>
+            `<label class="check"><input type="checkbox" value="${(k + 1) % 7}">${d[0].toUpperCase() + d.slice(1, 3)}</label>`).join('')}</div>
+          <p class="muted small">Esos días, Inicio y el estilista proponen camisa o algo más arreglado.</p>
+        </fieldset>
+        <label class="field"><span>Tus costumbres al vestir</span>
+          <textarea class="textarea" id="pref-habits" rows="3" placeholder="Por ejemplo: los viernes siempre voy de camisa; no me gusta llevar negro con marrón…"></textarea>
+        </label>
         <div id="settings-sections" class="stack"></div>
       </section>
       <section class="group">
@@ -86,6 +94,21 @@ export default {
     theme.addEventListener('change', async () => {
       await app.setTheme(theme.value);
       toast('Aspecto cambiado');
+    });
+
+    // Días arreglados (0 = domingo … 6 = sábado, como Date.getDay) y costumbres en texto libre para el estilista.
+    const dressUp = new Set(app.state.profile.dressUpDays || []);
+    const dayBoxes = () => [...document.querySelectorAll('#pref-dressup input')];
+    dayBoxes().forEach(cb => { cb.checked = dressUp.has(Number(cb.value)); });
+    $('#pref-dressup').addEventListener('change', async () => {
+      await app.saveProfile({ dressUpDays: dayBoxes().filter(cb => cb.checked).map(cb => Number(cb.value)) });
+      toast('Preferencias guardadas');
+    });
+    const habits = $('#pref-habits');
+    habits.value = app.state.profile.habits || '';
+    habits.addEventListener('change', async () => {
+      await app.saveProfile({ habits: habits.value.trim() });
+      toast('Preferencias guardadas');
     });
 
     const style = $('#pref-style');

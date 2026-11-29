@@ -26,9 +26,13 @@ function week() {
 const plan = () => (app.state.plan ||= {});
 const wornOn = date => app.state.items.filter(i => (i.wears || []).includes(date));
 
+// Días de ir arreglado (Ajustes): camisa o algo más formal.
+const dressUp = date => (app.state.profile.dressUpDays || []).includes(new Date(date + 'T12:00').getDay());
+
 function propose(date, again = false) {
   if (proposals[date] && !again) return proposals[date];
-  const s = app.use('looks')?.suggest({ season: seasonOf(date), exclude: proposals[date] || [] });
+  const level = dressUp(date) ? 'smart' : '';
+  const s = app.use('looks')?.suggest({ season: seasonOf(date), level, exclude: proposals[date] || [] });
   proposals[date] = s ? s.items.map(i => i.id) : [];
   return proposals[date];
 }
@@ -87,7 +91,7 @@ function renderDay() {
   if (app.use('stylist') || app.modules.some(m => m.id === 'stylist' && m.enabled)) actions.push(`<a class="btn" href="#/stylist">${icon('chat')}Pedir al estilista</a>`);
 
   $('#home-copy').innerHTML = `
-    <p class="home-eyebrow">${esc(label)} · ${esc(seasonOf(date))}</p>
+    <p class="home-eyebrow">${esc(label)} · ${esc(seasonOf(date))}${dressUp(date) ? ' · día arreglado' : ''}</p>
     <h2 class="home-title">${esc(title)}</h2>
     <p class="muted">${esc(text)}</p>
     ${look.length ? `<ul class="home-items">${look.map(i => `<li><span class="home-sw" style="background:${esc(i.swatch || '#888')}"></span>${esc(i.name)}<small>${esc(CATEGORIES[i.category] || '')}</small></li>`).join('')}</ul>` : ''}

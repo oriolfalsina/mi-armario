@@ -26,3 +26,8 @@
 .lan-qr .lan-steps { flex: 1; min-width: 240px; margin: 0; }
 .backup-confirm { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--fill); }
 .backup-confirm .actions { margin-top: 10px; }
+
+/* Días de ir arreglado */
+.pref-days { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pref-days legend { padding: 0; margin-bottom: 6px; }
+#pref-dressup { display: flex; flex-wrap: wrap; gap: 4px 16px; }
