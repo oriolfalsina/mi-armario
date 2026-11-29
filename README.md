@@ -44,6 +44,8 @@ Tools: `ver_armario`, `ver_fotos`, `ver_looks` and `guardar_look`.
 
 Note that whatever data and photos the assistant reads are sent to its AI.
 
+**Inside the app:** the «Estilista» module is a chat that runs Claude Code with your subscription (the copy bundled with Claude Desktop, or a standalone install). Claude Code runs with no built-in tools: it only sees your wardrobe through this MCP server. The first time it asks you to sign in with your Claude account; requests count towards your plan's usage.
+
 ## How it's built
 
 No frameworks, no build step: plain Node on the server and native ES modules in the browser.

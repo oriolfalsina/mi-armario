@@ -1,0 +1,10 @@
+{
+  "name": "Estilista",
+  "description": "Chatea con Claude sobre tu ropa: te propone looks con tus prendas y te dice qué te falta. Usa Claude Code con tu suscripción.",
+  "version": "1.0.0",
+  "order": 22,
+  "tab": true,
+  "icon": "chat",
+  "server": "server.js",
+  "requires": ["wardrobe", "looks"]
+}

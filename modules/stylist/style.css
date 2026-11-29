@@ -1,0 +1,28 @@
+/* Estilista: chat con burbujas, tarjetas de look y caja de escritura fija abajo. */
+.chat { display: flex; flex-direction: column; gap: 12px; padding: 0 !important; overflow: hidden; }
+.chat-log { display: flex; flex-direction: column; gap: 12px; padding: 20px; min-height: 320px; max-height: calc(100dvh - 300px); overflow-y: auto; }
+.chat-msg { max-width: min(680px, 88%); padding: 10px 14px; border-radius: 18px; line-height: 1.45; }
+.chat-msg p { margin: 0 0 8px; }
+.chat-msg > :last-child { margin-bottom: 0; }
+.chat-msg ul, .chat-msg ol { margin: 0 0 8px; padding-left: 20px; }
+.chat-msg li { margin-bottom: 2px; }
+.chat-msg code { font-size: .9em; }
+.chat-msg.is-user { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 6px; white-space: pre-wrap; }
+.chat-msg.is-assistant { align-self: flex-start; background: var(--fill); border-bottom-left-radius: 6px; }
+.chat-empty { margin: auto 0; display: grid; gap: 14px; max-width: 560px; }
+.chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+.chat-suggestions .tag-chip { padding: 0 14px; text-align: left; }
+.chat-look { margin: 10px 0; padding: 14px; border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); width: min(420px, 100%); }
+.chat-look-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.chat-look-head h3 { margin: 0; font-size: 1rem; }
+.chat-look .look-preview { height: 340px; margin: 12px 0 8px; }
+.chat-look .look-detail .item-detail { padding: 0; background: none; }
+.chat-composer { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+.chat-composer .textarea { resize: none; min-height: 44px; max-height: 160px; }
+.chat-status { grid-column: 1 / -1; margin: 0; }
+.chat-note { margin: -4px 20px 16px; }
+@media (max-width: 700px) {
+  .chat-log { padding: 14px; max-height: calc(100dvh - 260px); }
+  .chat-msg { max-width: 94%; }
+  .chat-composer { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+}

@@ -44,6 +44,8 @@ Herramientas: `ver_armario`, `ver_fotos`, `ver_looks` y `guardar_look`.
 
 Ten en cuenta que, al usarlo, los datos y fotos que el asistente consulte se envían a su IA.
 
+**Dentro de la app:** el módulo «Estilista» es un chat que usa Claude Code con tu suscripción (el que trae Claude Desktop o uno instalado aparte). Claude Code se lanza sin herramientas propias: solo ve el armario a través de este MCP. La primera vez pide iniciar sesión con tu cuenta de Claude; las consultas cuentan en el uso de tu plan.
+
 ## Cómo está hecha
 
 Sin frameworks ni compilación: Node en el servidor y módulos nativos del navegador. La estructura, los módulos y cómo crear uno nuevo están explicados en el [README en inglés](README.md#how-its-built) y en [CONTRIBUTING.md](CONTRIBUTING.md). Para empezar un módulo, copia [`docs/module-template`](docs/module-template) dentro de `modules/`.

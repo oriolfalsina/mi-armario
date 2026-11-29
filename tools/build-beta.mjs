@@ -14,7 +14,7 @@ const APP = path.join(STAGE, 'Mi Armario');
 const ZIP = path.join(DIST, `mi-armario-${version}-beta-mac.zip`);
 
 // Lo que viaja en el paquete; data/ nunca.
-const INCLUDE = ['server.js', 'package.json', 'LICENSE', 'core', 'ui', 'modules', 'tools/bin'];
+const INCLUDE = ['server.js', 'package.json', 'LICENSE', 'core', 'ui', 'modules', 'mcp', 'tools/bin'];
 
 for (const bin of ['cutout', 'qr']) {
   await fs.access(path.join(ROOT, 'tools', 'bin', bin)).catch(() => {
