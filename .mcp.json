@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mi-armario": {
+      "command": "node",
+      "args": ["mcp/server.js"]
+    }
+  }
+}

@@ -29,6 +29,21 @@ Then open http://localhost:4321. On macOS you can also double-click `Abrir Armar
 
 Your data lives in `data/` (cards in `db.json`, photos in `images/`) and is excluded from git.
 
+## Outfits with AI (MCP)
+
+Optional. `mcp/server.js` is a dependency-free [MCP](https://modelcontextprotocol.io) server that lets a compatible assistant (Claude Desktop, Claude Code…) read your clothes, their photos, your profile and your looks, and save the outfits it suggests. It uses the AI from your own subscription: the app never calls any API. If the app isn't running, the server starts it in the background.
+
+Tools: `ver_armario`, `ver_fotos`, `ver_looks` and `guardar_look`.
+
+- **Claude Code:** open this folder and approve the `mi-armario` server from `.mcp.json`.
+- **Claude Desktop:** add this to `~/Library/Application Support/Claude/claude_desktop_config.json`, with the full path to Node (`which node`) and to this folder:
+
+```json
+{ "mcpServers": { "mi-armario": { "command": "/path/to/node", "args": ["/path/to/Mi Armario/mcp/server.js"] } } }
+```
+
+Note that whatever data and photos the assistant reads are sent to its AI.
+
 ## How it's built
 
 No frameworks, no build step: plain Node on the server and native ES modules in the browser.

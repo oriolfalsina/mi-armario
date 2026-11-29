@@ -29,6 +29,21 @@ Abre http://localhost:4321. En Mac también puedes hacer doble clic en `Abrir Ar
 
 Tus datos están en `data/` (fichas en `db.json`, fotos en `images/`) y git los ignora.
 
+## Crear conjuntos con IA (MCP)
+
+Opcional. `mcp/server.js` es un servidor [MCP](https://modelcontextprotocol.io) sin dependencias que deja a un asistente compatible (Claude Desktop, Claude Code…) ver tu ropa y sus fotos, tu perfil y tus looks, y guardar los conjuntos que te proponga. Usa la IA de tu propia suscripción: la app no llama a ninguna API. Si la app está apagada, el servidor la arranca en segundo plano.
+
+Herramientas: `ver_armario`, `ver_fotos`, `ver_looks` y `guardar_look`.
+
+- **Claude Code:** abre esta carpeta y acepta el servidor `mi-armario` de `.mcp.json`.
+- **Claude Desktop:** añade esto a `~/Library/Application Support/Claude/claude_desktop_config.json`, con la ruta completa de Node (`which node`) y de la carpeta:
+
+```json
+{ "mcpServers": { "mi-armario": { "command": "/ruta/a/node", "args": ["/ruta/a/Mi Armario/mcp/server.js"] } } }
+```
+
+Ten en cuenta que, al usarlo, los datos y fotos que el asistente consulte se envían a su IA.
+
 ## Cómo está hecha
 
 Sin frameworks ni compilación: Node en el servidor y módulos nativos del navegador. La estructura, los módulos y cómo crear uno nuevo están explicados en el [README en inglés](README.md#how-its-built) y en [CONTRIBUTING.md](CONTRIBUTING.md). Para empezar un módulo, copia [`docs/module-template`](docs/module-template) dentro de `modules/`.
