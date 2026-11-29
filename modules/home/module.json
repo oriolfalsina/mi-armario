@@ -1,0 +1,10 @@
+{
+  "name": "Inicio",
+  "description": "Tu semana de looks: el conjunto de cada día, avisos y acceso a todas las secciones.",
+  "version": "1.0.0",
+  "order": 1,
+  "tab": true,
+  "icon": "home",
+  "server": "server.js",
+  "requires": ["wardrobe", "looks"]
+}

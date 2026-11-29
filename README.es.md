@@ -6,6 +6,9 @@
 
 ## Qué hace
 
+- **Inicio:** tu semana de looks: el conjunto de cada día (propuesto por el generador, elegido por ti o el que llevaste), avisos y una tarjeta ilustrada para cada sección.
+- **Dos aspectos:** «Ambiente» (oscuro, con el fondo teñido por los colores de tu ropa y el menú como dock abajo) o «Clásico». Se elige en Ajustes.
+- **Estilista:** chat con Claude sobre tu ropa (ver más abajo).
 - **Armario:** tus prendas con foto. Recorte automático con Vision de Apple en macOS (como «Copiar sujeto»), quitar el fondo liso, limpiar restos del recorte, fotos HEIC del iPhone (en macOS) y una ficha completa de cada prenda. Hasta dos colores y etiquetas (deporte, casa, trabajo…) por prenda; filtra por color o etiqueta y ordena por color, tipo o lo que más te pones.
 - **«Me lo he puesto hoy»:** marca una prenda o un look entero para saber qué usas de verdad.
 - **Looks:** combinaciones generadas con reglas sencillas (base neutra y una prenda protagonista) para el día a día o para cualquiera de tus etiquetas (por ejemplo, deporte), sin mezclar la ropa de deporte con la de diario, y looks guardados.

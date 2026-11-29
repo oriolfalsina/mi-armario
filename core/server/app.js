@@ -47,6 +47,13 @@ export async function start() {
     await save();
     return listModules();
   });
+  // Aspecto de la app: «ambiente» (oscuro, con dock) o «clasico».
+  router.put('/api/settings', async ({ req }) => {
+    const { theme } = await readJson(req);
+    if (['ambiente', 'clasico'].includes(theme)) db.settings.theme = theme;
+    await save();
+    return db.settings;
+  });
   router.put('/api/profile', async ({ req }) => {
     Object.assign(db.profile, await readJson(req));
     await save();

@@ -11,3 +11,6 @@ node_modules/
 dist/
 tools/bin/
 Mi Armario.app/
+
+# Ilustraciones a tamaño completo (en la app van las copias de 1600 px)
+ui/art/originales/

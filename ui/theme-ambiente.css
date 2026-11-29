@@ -1,0 +1,87 @@
+/* Tema «Ambiente»: oscuro, con un fondo teñido por los colores de tu ropa y el menú como dock abajo.
+   La ropa siempre se ve sobre cartulina clara para que las prendas oscuras no desaparezcan.
+   Solo aplica con <html data-theme="ambiente">; el tema clásico no cambia. */
+:root[data-theme="ambiente"] {
+  color-scheme: dark;
+  --bg: #0E0F10;
+  --surface: rgba(24, 25, 27, .74);
+  --fill: rgba(255, 255, 255, .08);
+  --fill-strong: rgba(255, 255, 255, .14);
+  --line: rgba(255, 255, 255, .1);
+  --ink: #F5F3EF;
+  --ink-2: rgba(245, 243, 239, .64);
+  --accent: #F2C29B;          /* melocotón cálido: 11:1 sobre el fondo */
+  --accent-ink: #2A1A0E;
+  --accent-soft: rgba(242, 194, 155, .18);
+  --danger: #FF7A70;
+  --success: #5ED48A;
+  --paper: #F4F2EF;           /* cartulina para las fotos de ropa */
+  --sheet: #17181A;
+}
+
+/* Fondo ambiente: manchas de color difuminadas (las pone app.js con --amb-1…5). */
+:root[data-theme="ambiente"] body { background: var(--bg); }
+:root[data-theme="ambiente"] body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; opacity: .85; filter: blur(80px) saturate(1.4);
+  background:
+    radial-gradient(circle at 15% 20%, var(--amb-1, #26352d) 0, transparent 38%),
+    radial-gradient(circle at 80% 15%, var(--amb-2, #2b3640) 0, transparent 38%),
+    radial-gradient(circle at 60% 70%, var(--amb-3, #3a3128) 0, transparent 38%),
+    radial-gradient(circle at 20% 80%, var(--amb-4, #2a3a37) 0, transparent 38%),
+    radial-gradient(circle at 90% 75%, var(--amb-5, #33303b) 0, transparent 38%);
+}
+:root[data-theme="ambiente"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 120%, var(--bg) 30%, transparent 75%);
+}
+
+/* Paneles con un poco de cristal; las hojas, opacas para leer bien. */
+:root[data-theme="ambiente"] .group { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); }
+:root[data-theme="ambiente"] .sheet { background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+:root[data-theme="ambiente"] .sheet-head { background: var(--sheet); }
+:root[data-theme="ambiente"] .sheet::backdrop { background: rgba(0, 0, 0, .55); }
+:root[data-theme="ambiente"] .toast { background: #F5F3EF; color: #1C1C1E; }
+
+/* La ropa, sobre cartulina. */
+:root[data-theme="ambiente"] .tile-photo,
+:root[data-theme="ambiente"] .item-detail-photo,
+:root[data-theme="ambiente"] .photo-box,
+:root[data-theme="ambiente"] .tidy-thumb,
+:root[data-theme="ambiente"] .trip-thumb,
+:root[data-theme="ambiente"] .mini-grid button { background: var(--paper); color: #636366; }
+:root[data-theme="ambiente"] .look-preview { background: var(--paper); color: #1C1C1E; }
+
+/* Menú: dock flotante abajo, en todos los tamaños. */
+:root[data-theme="ambiente"] .shell { display: block; }
+:root[data-theme="ambiente"] .views { max-width: 1320px; margin: 0 auto; padding: env(safe-area-inset-top) 0 calc(110px + env(safe-area-inset-bottom)); }
+:root[data-theme="ambiente"] .nav {
+  /* Centrado sin transform: con transform, el botón «Acerca de» (fijo) quedaría atrapado dentro del dock. */
+  position: fixed; left: 0; right: 0; top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); margin: 0 auto;
+  height: auto; width: fit-content; max-width: calc(100vw - 24px); display: flex; flex-direction: row; align-items: center; gap: 6px;
+  padding: 7px; border: 1px solid var(--line); border-radius: 20px; background: rgba(18, 18, 20, .8);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+}
+:root[data-theme="ambiente"] .nav-brand { display: none; }
+:root[data-theme="ambiente"] .nav-list { display: flex; flex-direction: row; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+:root[data-theme="ambiente"] .nav-list::-webkit-scrollbar { display: none; }
+:root[data-theme="ambiente"] .nav-item {
+  flex-direction: column; justify-content: center; gap: 3px; min-width: 72px; padding: 8px 10px 7px; border-radius: 14px;
+  background: var(--fill); color: var(--ink); font-size: 12px; font-weight: 500; text-align: center; white-space: nowrap;
+}
+:root[data-theme="ambiente"] .nav-item .icon { color: var(--ink); width: 20px; height: 20px; }
+:root[data-theme="ambiente"] .nav-item:hover:not([aria-current]) { background: var(--fill-strong); }
+:root[data-theme="ambiente"] .nav-item[aria-current] { background: var(--accent-soft); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(242, 194, 155, .5); }
+:root[data-theme="ambiente"] .about-btn {
+  /* Último botón del dock (el desenfoque del dock impide fijarlo fuera). */
+  position: static; flex: none; flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; margin: 0 0 0 4px;
+  padding: 8px 10px 7px; border-left: 1px solid var(--line); border-radius: 0 14px 14px 0; background: none; color: var(--ink-2); box-shadow: none; font-size: 11px;
+}
+:root[data-theme="ambiente"] .about-btn span { display: inline; }
+:root[data-theme="ambiente"] .toast { bottom: calc(100px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 859px) {
+  :root[data-theme="ambiente"] .nav-item { min-width: 62px; padding: 7px 6px 6px; font-size: 11px; }
+  :root[data-theme="ambiente"] .nav-item span { max-width: 64px; overflow: hidden; text-overflow: ellipsis; }
+  :root[data-theme="ambiente"] .about-btn span { display: none; }
+  :root[data-theme="ambiente"] .view-head { padding-right: 0; }
+}

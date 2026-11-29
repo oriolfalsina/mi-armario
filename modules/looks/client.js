@@ -220,6 +220,25 @@ const service = {
     app.emit('looks:changed');
     return look;
   },
+  // Una propuesta del generador (al azar entre las 5 mejores), sin tocar las prendas fijas de Looks.
+  // exclude: ids de una propuesta anterior, para que «otra» sea distinta.
+  suggest({ season = '', occasion = 'diario', level = '', exclude = [] } = {}) {
+    const c = { ...candidates(season, level, occasion), locked: {} };
+    const skip = [...exclude].sort().join();
+    const seen = new Set();
+    const options = [];
+    for (let n = 0; n < 60; n++) {
+      const items = buildLook(c);
+      if (!items) break;
+      const key = items.map(i => i.id).sort().join();
+      if (seen.has(key) || key === skip) continue;
+      seen.add(key);
+      options.push({ items, score: scoreLook(items) });
+    }
+    const top = options.sort((a, b) => b.score - a.score).slice(0, 5);
+    const chosen = top.length ? pick(top).items : null;
+    return chosen && { items: chosen, why: explainLook(chosen) };
+  },
   // Abre Looks con solo esta prenda fijada y genera combinaciones a su alrededor.
   lookWith(item) {
     locked.clear();

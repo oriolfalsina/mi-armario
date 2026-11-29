@@ -1,0 +1,79 @@
+/* Inicio: semana, look del día (sobre cartulina) y tarjetas de sección. Funciona con los dos temas. */
+.home-clock { font-size: 28px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.home-date { align-self: center; }
+
+.home-week {
+  display: grid; grid-template-columns: repeat(7, 1fr) auto; align-items: center; gap: 6px; padding: 8px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.home-day {
+  border: 0; background: none; color: var(--ink); font: inherit; border-radius: 12px; min-height: 52px; cursor: pointer;
+  display: grid; place-items: center; align-content: center; gap: 2px;
+}
+.home-day:hover { background: var(--fill); }
+.home-day b { font-weight: 700; }
+.home-day small { font-size: var(--fs-micro); color: var(--ink-2); }
+.home-day[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.home-day[aria-pressed="true"] small { color: inherit; opacity: .75; }
+.home-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .85; }
+.home-alerts { display: flex; gap: 18px; padding: 0 10px 0 16px; border-left: 1px solid var(--line); }
+.home-alert { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: var(--fs-small); line-height: 1.2; }
+.home-alert .icon { width: 20px; height: 20px; color: var(--ink-2); }
+.home-alert b { display: block; }
+.home-alert small { color: var(--ink-2); font-size: var(--fs-micro); }
+
+.home-today { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.home-copy { display: flex; flex-direction: column; margin: 0 !important; padding: 28px !important; border-radius: 24px !important; }
+.home-eyebrow { margin: 0 0 6px; color: var(--accent); font-weight: 600; font-size: 14px; }
+.home-title { margin: 0 0 12px; font-size: clamp(34px, 4.6vw, 58px); line-height: 1; letter-spacing: -.03em; }
+.home-items { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+.home-items li { display: flex; align-items: center; gap: 12px; }
+.home-items small { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+.home-sw { width: 14px; height: 14px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px var(--line); }
+.home-actions { margin-top: auto; padding-top: 22px; }
+.home-actions .btn .icon { width: 18px; height: 18px; }
+.home-board { height: clamp(360px, 50vh, 520px); padding: 28px; border-radius: 24px; background: var(--paper, #F4F2EF); overflow: hidden; }
+.home-board .flat-lay { height: 100%; }
+/* Con dos prendas en la misma fila (camiseta y chaqueta), que quepan sin salirse por los lados. */
+.home-board .flat-row > img { min-width: 0; max-width: 46%; }
+.home-board-empty { height: 100%; margin: 0; display: grid; place-items: center; color: #8E8E93; }
+.home-board-empty .icon { width: 56px; height: 56px; opacity: .5; }
+
+.home-sections-head { display: flex; align-items: end; justify-content: space-between; margin: 36px 0 14px; }
+.home-sections-head h2 { margin: 0; }
+.home-rail-nav { display: flex; gap: 6px; }
+.home-rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none;
+}
+.home-rail::-webkit-scrollbar { display: none; }
+.home-card {
+  position: relative; isolation: isolate; scroll-snap-align: start; height: 250px; border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--line); color: #F5F3EF; text-decoration: none; background: #2B302D;
+}
+.home-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .5s ease; }
+.home-mosaic { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 50%; gap: 6px; padding: 14px; transition: transform .5s ease; }
+.home-mosaic > span { border-radius: 10px; background: #F4F2EF; display: grid; place-items: center; overflow: hidden; }
+.home-mosaic img { width: 88%; height: 88%; object-fit: contain; }
+.home-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(10, 10, 12, .88) 92%); }
+.home-card:hover .home-art, .home-card:hover .home-mosaic { transform: scale(1.04); }
+.home-badge { position: absolute; top: 14px; left: 14px; padding: 4px 10px; border-radius: 99px; background: rgba(10, 10, 12, .72); font-size: 12px; font-weight: 600; }
+.home-card-body { position: absolute; left: 20px; right: 16px; bottom: 16px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.home-card-body b { display: block; font-size: 24px; letter-spacing: -.02em; line-height: 1.05; }
+.home-card-body small { display: block; margin-top: 4px; color: rgba(245, 243, 239, .7); font-size: var(--fs-small); }
+.home-card .btn { flex: none; }
+
+@media (max-width: 960px) {
+  .home-week { grid-template-columns: repeat(7, 1fr); }
+  .home-alerts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 10px 6px 4px; justify-content: space-between; }
+  .home-today { grid-template-columns: 1fr; }
+  .home-board { order: -1; height: 380px; }
+  .home-date { display: none; }
+}
+@media (max-width: 520px) {
+  .home-day { min-height: 46px; font-size: var(--fs-small); }
+  .home-rail { grid-auto-columns: 86%; }
+  .home-copy { padding: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .home-art, .home-mosaic { transition: none; } }

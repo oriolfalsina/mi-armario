@@ -31,6 +31,13 @@ export const app = {
   provide(name, service) { services.set(name, service); },
   use(name) { return services.get(name) || null; },
 
+  // Aspecto: «ambiente» (por defecto) o «clasico». El fondo ambiente se tiñe con los colores de tu ropa.
+  get theme() { return this.state?.settings?.theme || 'ambiente'; },
+  async setTheme(theme) {
+    this.state.settings = await api('PUT', '/api/settings', { theme });
+    applyTheme();
+  },
+
   // Secciones que cualquier módulo puede añadir a Ajustes.
   settingsSections: [],
   addSettings(section) { this.settingsSections.push(section); },
@@ -107,9 +114,19 @@ function buildAbout() {
   console.log(`%c${APP_NAME} v${version}%c · hecho por ${author} · ${license}`, 'font-weight:700;color:#0066D6', 'color:inherit');
 }
 
+function applyTheme() {
+  const root = document.documentElement;
+  root.dataset.theme = app.theme;
+  try { localStorage.setItem('mi-armario:tema', app.theme); } catch {}
+  const swatches = (app.state.items || []).map(i => i.swatch).filter(Boolean);
+  for (let k = 0; k < 5; k++) root.style.setProperty(`--amb-${k + 1}`, swatches[(k * 7) % swatches.length] || '#26352d');
+}
+app.on('items:changed', () => applyTheme());
+
 async function boot() {
   document.title = APP_NAME;
   [app.state, app.modules, app.about] = await Promise.all([api('GET', '/api/state'), api('GET', '/api/modules'), api('GET', '/api/about')]);
+  applyTheme();
   $('#brand').innerHTML = `<img class="brand-logo" src="/ui/logo.svg" alt="">${esc(APP_NAME)}`;
   buildAbout();
   const active = resolve(app.modules);

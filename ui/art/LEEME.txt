@@ -1,0 +1,6 @@
+Ilustraciones de las tarjetas de Inicio (pixel art).
+Un JPG por sección, de 1600 px de ancho y 16:9, con el id del módulo como nombre:
+  wardrobe.jpg  looks.jpg  stylist.jpg  trip.jpg  tryon.jpg
+  gaps.jpg  tidy.jpg  body.jpg  settings.jpg
+Si falta alguna, la tarjeta usa el mosaico con tus fotos.
+Los originales a tamaño completo están en originales/ (no se suben a git).

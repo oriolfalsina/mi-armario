@@ -33,6 +33,12 @@ export default {
       <section class="group">
         <h2>Preferencias</h2>
         <p class="muted">Se usan para los básicos de «Qué me falta» y la silueta automática del maniquí.</p>
+        <label class="field"><span>Aspecto</span>
+          <select class="select" id="pref-theme">
+            <option value="ambiente">Ambiente (oscuro, menú abajo)</option>
+            <option value="clasico">Clásico</option>
+          </select>
+        </label>
         <label class="field"><span>Estilo de prendas</span>
           <select class="select" id="pref-style">
             <option value="neutro">Neutro / unisex</option>
@@ -74,6 +80,13 @@ export default {
         <h2>Tus datos</h2>
         <p class="muted">Todo se guarda solo en este ordenador, en la carpeta <code>data/</code> de la app: las fichas en <code>db.json</code> y las fotos en <code>images/</code>. Nada sale a internet.</p>
       </section>`;
+
+    const theme = $('#pref-theme');
+    theme.value = app.theme;
+    theme.addEventListener('change', async () => {
+      await app.setTheme(theme.value);
+      toast('Aspecto cambiado');
+    });
 
     const style = $('#pref-style');
     style.value = app.state.profile.style || 'neutro';

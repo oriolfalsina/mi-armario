@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="/ui/tokens.css">
   <link rel="stylesheet" href="/ui/base.css">
   <link rel="stylesheet" href="/ui/components.css">
+  <link rel="stylesheet" href="/ui/theme-ambiente.css">
+  <!-- Aplica el último tema antes de pintar, para que no parpadee; el que manda es el guardado en la app. -->
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('mi-armario:tema') || 'ambiente'; } catch { document.documentElement.dataset.theme = 'ambiente'; }</script>
 </head>
 <body>
   <div class="shell">

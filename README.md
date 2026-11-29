@@ -6,6 +6,9 @@
 
 ## Features
 
+- **Home** — your week of looks: the outfit for each day (suggested by the generator, chosen by you, or what you wore), reminders and an illustrated card for every section.
+- **Two looks** — «Ambiente» (dark, with a background tinted by the colors of your clothes and a bottom dock) or «Clásico». Choose in Settings.
+- **Stylist** — chat with Claude about your clothes (see below).
 - **Wardrobe** — your garments with photos: automatic cutout with Apple Vision on macOS (like «Copy subject»), plain-background removal, cleanup of stray pixels, iPhone HEIC photos (macOS), and a detailed card for each item. Up to two colors and tags (sport, home, work…) per item; filter by color or tag and sort by color, type or how often you wear things.
 - **"I wore this today"** — mark a garment or a whole look as worn to know what you really use.
 - **Looks** — outfit combinations generated with simple local rules (neutral base, one statement piece) for everyday or for any of your tags (e.g. sport), without mixing sportswear into everyday looks, and saved looks.
